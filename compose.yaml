@@ -19,6 +19,8 @@ x-service: &service
 
 x-demo: &demo
   SPRING_PROFILES_ACTIVE: demo
+  # Inside the containers only. Neither service has a port on this computer.
+  BIND: 0.0.0.0
   SERVICE_KEY: demo-service-key-not-a-secret
   # The gallery makes a new signing key at every start. Both services read its public half.
   AUTH_JWKS_URI: http://gallery:8081/internal/jwks

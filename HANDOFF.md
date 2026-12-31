@@ -16,24 +16,18 @@ A small shop platform for independent artists. Buyers type a feeling and see art
 | Made-up artists and original art | `contract/demo.json`, `web/public/art`, drawn by `tools/art` |
 
 ## Tested
-- 300 Java tests and 202 web tests passed at this point, with PostgreSQL 16. Type checks were clean.
-- Search, buying, declining, confirming, packing and sending worked over HTTP through `start.sh`, on an earlier build the same day.
-- Search understood 22 of 24 fresh test queries exactly the first time.
+- All Java and web tests pass, on this machine and on GitHub.
+- A separate helper tried to break in, and the main attacks were then repeated by hand. All of them held.
+- The TypeScript search gives the same answers as the Java one on 17,597 queries.
 
 ## Not tested, or not finished
-- Nobody has seen any page in a browser. The 133 browser tests are written but have never run.
-- No Docker image has been built. The GitHub workflows have never run.
-- The separate break-in review has not been done.
-- The free public demo is built (`web/src/demo`) but has not been checked by eye.
-- README, license (MIT, to be confirmed), security and contributor guides are drafts.
-- No sample orders, so sales start at zero.
-- Never tried on a real iPhone.
+- Browser tests run on GitHub in five setups. See the latest run for what still fails.
+- Never tried on a real iPhone. The iPhone test uses Safari's engine at iPhone size.
+- The preview and launch list have not been approved.
 
 ## Known small faults
-- "Linocut, ink on cotton paper" is drafted as a drawing, not a print.
-- Buyers who collect in person still see "On its way".
 - Share pictures are SVG, which many link previews don't show.
-- Outside Docker, the demo profile listens on every network address. Bind it to 127.0.0.1.
+- In the demo, a photo the visitor adds stays in the tab with its hidden data. The real service removes it.
 
 ## Decided
 - Two services, no more. Own components only, no outside component library.
@@ -42,10 +36,8 @@ A small shop platform for independent artists. Buyers type a feeling and see art
 - A chat connector is on hold. Showing the shop inside artists' own websites is for later. So are discount codes, CSV export, a change log and email.
 
 ## Next step
-1. Run the browser tests on GitHub and look at the pictures they save. Fix what they show.
-2. Build the in-browser demo.
-3. Break-in review, then README, license and guides.
-4. Preview and launch list for the owner's approval. Nothing goes public before that.
+1. Fix what the browser tests show and look at their pictures.
+2. Preview and launch list for the owner's approval. Nothing goes public before that.
 
 ## Run it
 With Docker: `docker compose up` (not yet tried). Without Docker, with Java 21, Node 22 and PostgreSQL: `./start.sh`.

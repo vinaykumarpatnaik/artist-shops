@@ -219,6 +219,11 @@ class ListingHelp {
         // "Edition of 25 prints" or "also as a print" is a way to buy the work, not what it is.
         const offered = kind === 'print' && (w.endsWith('s') || before === 'as' || wordAt(t, i - 2) === 'as');
         r = offered ? 4 : w.endsWith('s') || SURFACES.has(w) ? 3 : 1;
+      } else if (hit?.value.type === 'technique' && LEX.techniques.get(hit.value.value) === 'print' && !NOT_NOUNS.has(before)) {
+        // A linocut is a print, whatever ink and paper it is made with.
+        kind = 'print';
+        end = hit.end;
+        r = 2;
       } else if (PRINT.has(w)) { kind = 'print'; r = 4; }
       if (r < rank) { best = kind; rank = r; where = { start: i, end }; }
     }

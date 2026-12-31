@@ -60,6 +60,19 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: pages, path: web/dist, if-no-files-found: error, retention-days: 1 }
 
+  docker:
+    name: Docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: docker compose up --build --detach --wait --wait-timeout 300
+      - run: curl -sf 'http://127.0.0.1:8787/api/works?q=calm' | grep -q '"why":"Calm'
+      - run: for port in 8787 8788 8789; do curl -sf "http://127.0.0.1:$port/" > /dev/null; done
+      - run: docker compose logs --tail 40
+        if: ${{ failure() }}
+
   browser:
     name: Whole shop, ${{ matrix.on }}
     needs: [java, web]
