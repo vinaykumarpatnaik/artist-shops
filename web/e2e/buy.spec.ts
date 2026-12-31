@@ -99,7 +99,7 @@ test('a sold work can’t be bought', async ({ page }) => {
   await page.evaluate(sku => localStorage.setItem('shop.basket', JSON.stringify([{ sku, qty: 1 }])), gone!.choices[0]!.sku);
   await page.goto('/basket');
   await expect(page.getByRole('link', { name: 'Check out' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Take it out' }).click();
+  await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Your basket is empty.' })).toBeVisible();
 });
 

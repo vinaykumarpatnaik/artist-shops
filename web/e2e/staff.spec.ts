@@ -53,7 +53,10 @@ test('an artist adds a work from their own words and puts it on sale', async ({ 
   await page.getByLabel('Title', { exact: true }).fill(title);
   await choose(page, 'Kind', 'Print');
   await page.getByLabel('Describe the picture').fill('A flat gray harbor with two boats');
-  await page.getByLabel(/^Choose (a|another) picture$/).setInputFiles({ name: 'harbor.png', mimeType: 'image/png', buffer: await page.screenshot() });
+  // Taking a picture of the page itself would add a style to it in WebKit, so another page is used.
+  const blank = await page.context().newPage(), picture = await blank.screenshot();
+  await blank.close();
+  await page.getByLabel(/^Choose (a|another) picture$/).setInputFiles({ name: 'harbor.png', mimeType: 'image/png', buffer: picture });
   await expect(page.getByRole('img', { name: 'The picture buyers will see' })).toBeVisible();
   const size = page.getByRole('group', { name: 'Size', exact: true }).first();
   await size.getByLabel('Width in inches').fill('8');
