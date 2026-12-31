@@ -125,7 +125,7 @@ export function Checkout() {
           <Field label="Name" autoComplete="name" required maxLength={100} value={form.name} problem={wrong.name} onChange={e => set({ name: e.target.value }, 'name')} />
           <Field label="Email" type="email" inputMode="email" autoComplete="email" required maxLength={254} hint="To find your order again from another device." value={form.email} problem={wrong.email} onChange={e => set({ email: e.target.value }, 'email')} />
           <h2>Delivery</h2>
-          <Pick label="How" hideLabel value={way ? [way.id] : []} onChange={([d]) => d && set({ delivery: d }, 'delivery')} options={settings.delivery.map(d => [d.id, <>{d.name}<span className="soft">{d.price ? money(d.price) : 'Free'}</span></>])} />
+          <Pick label="How" hideLabel value={way ? [way.id] : []} onChange={([d]) => d && set({ delivery: d }, 'delivery')} options={settings.delivery.map(d => [d.id, <><span>{d.name}</span> <span className="soft">{d.price ? money(d.price) : 'Free'}</span></>])} />
           {way && <p className="soft">{way.note}{way.price > 0 && <span className="part">Each artist sends their own parcel.</span>}</p>}
           {way?.address && (
             <>

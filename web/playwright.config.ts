@@ -11,6 +11,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
+  // Many failures at once have one cause. Stop early and show it.
+  maxFailures: ci ? 12 : 0,
   workers: ci ? 2 : 4,
   timeout: 45_000,
   expect: { timeout: 8000 },

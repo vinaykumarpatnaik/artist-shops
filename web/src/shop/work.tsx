@@ -61,7 +61,7 @@ function Buy({ work, choice, onChoose }: { work: Work; choice: Work['choices'][n
   useEffect(() => { if (mine > before.current && mine >= most) box.current?.querySelector('a')?.focus(); before.current = mine; }, [mine, most]);
   return (
     <>
-      {work.choices.length > 1 && <Pick label="Choose" options={work.choices.map(c => [c.sku, <>{c.label}<span className="soft">{c.stock ? money(c.price) : 'Sold'}</span></>])} value={[choice.sku]} onChange={([s]) => s && onChoose(s)} />}
+      {work.choices.length > 1 && <Pick label="Choose" options={work.choices.map(c => [c.sku, <><span>{c.label}</span> <span className="soft">{c.stock ? money(c.price) : 'Sold'}</span></>])} value={[choice.sku]} onChange={([s]) => s && onChoose(s)} />}
       <div>
         <p className="figure">{money(choice.price)}</p>
         <p>{choice.label}, {measure(choice.width, choice.height)}</p>

@@ -50,7 +50,7 @@ test('an artist adds a work from their own words and puts it on sale', async ({ 
   await expect(page.getByRole('group', { name: 'How it feels' }).getByRole('checkbox', { name: 'Calm' })).toBeChecked();
   await expect(page.getByRole('group', { name: 'Main colors' }).getByRole('checkbox', { name: 'Blue' })).toBeChecked();
   await expect(page.getByLabel('Price').first()).toHaveValue(/^45/);
-  await page.getByLabel('Title').fill(title);
+  await page.getByLabel('Title', { exact: true }).fill(title);
   await choose(page, 'Kind', 'Print');
   await page.getByLabel('Describe the picture').fill('A flat gray harbor with two boats');
   await page.getByLabel(/^Choose (a|another) picture$/).setInputFiles({ name: 'harbor.png', mimeType: 'image/png', buffer: await page.screenshot() });
