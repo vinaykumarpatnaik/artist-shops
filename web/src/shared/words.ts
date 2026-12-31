@@ -7,6 +7,8 @@ export const KINDS: Record<Kind, string> = { painting: 'Painting', drawing: 'Dra
 export const SIZES: Record<Size, string> = { small: 'Small', medium: 'Medium', large: 'Large' };
 export const sizeOf = (width: number, height: number): Size => { const longest = Math.max(width, height); return longest <= 300 ? 'small' : longest <= 600 ? 'medium' : 'large'; };
 export const PARCEL_STATES: Record<ParcelState, string> = { waiting: 'Waiting for payment', new: 'To pack', packed: 'Packed', sent: 'On its way', delivered: 'Delivered', cancelled: 'Cancelled', returned: 'Returned' };
+/** Nothing travels to a buyer who collects, so two states read differently for them. */
+export const COLLECT_STATES: Partial<Record<ParcelState, string>> = { sent: 'Ready to collect', delivered: 'Collected' };
 
 /** Inches first, because the demo shop is in the US. */
 export function measure(width: number, height: number) {

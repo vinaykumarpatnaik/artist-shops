@@ -22,7 +22,7 @@ export function Orders({ search, onSearch }: { search: string; onSearch(text: st
             { name: 'Order', cell: o => <Go to={`/orders/${o.id}`}>{o.id}</Go> },
             { name: 'Buyer', cell: o => o.customer.name || 'Details erased' },
             { name: 'Placed', cell: o => dates.on(o.placedAt) },
-            { name: 'State', cell: o => <ul>{o.parcels.map(p => <li key={p.id}>{stateName(p.state)}{o.parcels.length > 1 && <span className="soft">, {p.artistName}</span>}</li>)}</ul> },
+            { name: 'State', cell: o => <ul>{o.parcels.map(p => <li key={p.id}>{stateName(p.state, o.deliveryId === 'collect')}{o.parcels.length > 1 && <span className="soft">, {p.artistName}</span>}</li>)}</ul> },
             { name: 'Total', number: true, cell: o => money(o.total) },
           ]} />
           {orders.problem && <Problem problem={orders.problem} />}
@@ -55,17 +55,17 @@ function Whole({ order: o, reload }: { order: Order; reload(): void }) {
           <Facts rows={[['Goods', money(o.goods)], ['Delivery', money(o.delivery)], ['Tax', money(o.tax)], ['Refunded', o.refunded > 0 && `−${money(o.refunded)}`]]} />
         </section>
       </div>
-      {o.parcels.map(p => <Part key={p.id} parcel={p} buyer={c.name || 'The buyer'} reload={reload} />)}
+      {o.parcels.map(p => <Part key={p.id} parcel={p} collect={o.deliveryId === 'collect'} buyer={c.name || 'The buyer'} reload={reload} />)}
     </>
   );
 }
 
-function Part({ parcel: p, buyer, reload }: { parcel: Parcel; buyer: string; reload(): void }) {
+function Part({ parcel: p, collect, buyer, reload }: { parcel: Parcel; collect: boolean; buyer: string; reload(): void }) {
   // The order's own sums change with the parcel, so the whole order is loaded again.
   const money = useMoney(), change = useChange<Parcel>(reload, reload), [asking, setAsking] = useState(false), close = () => { setAsking(false); change.clear(); };
   return (
     <section aria-label={`From ${p.artistName}`}>
-      <header className="across"><h2>From {p.artistName}</h2><State state={p.state} /></header>
+      <header className="across"><h2>From {p.artistName}</h2><State state={p.state} collect={collect} /></header>
       {change.news}
       <Lines lines={p.lines} />
       <Facts rows={[['Parcel total', money(p.total)], ['Refunded', p.refunded > 0 && `−${money(p.refunded)}`], ['Tracking', p.tracking]]} />

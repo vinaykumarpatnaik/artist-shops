@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import { ApiError } from '../shared/api.ts';
 import { Go, useGo, useLoad, useMoney, usePage, useSide } from '../shared/side.tsx';
 import type { Order, Parcel, ParcelState } from '../shared/types.ts';
+import { COLLECT_STATES } from '../shared/words.ts';
 import { Ask, Button, Facts, Field, Load, Notice, Problem } from '../ui/index.tsx';
 import { counted } from './search.ts';
 import { useShop } from './state.tsx';
@@ -84,6 +85,8 @@ function Shown({ order, access, onChange, onStale }: { order: Order; access: str
   const [fresh, setFresh] = useState(() => placed.current === order.id), [asking, setAsking] = useState<'cancel' | 'forget' | null>(null), [problem, setProblem] = useState<ApiError | null>(null), [busy, setBusy] = useState(false), [acted, setActed] = useState(0);
   useEffect(() => { placed.current = null; }, [placed]);
   const [title, words] = headline(order), mine = title === 'It’s yours.', a = order.customer.address;
+  // The way of delivery says it even after the address was erased.
+  const way = settings.delivery.find(d => d.id === order.deliveryId), collect = way ? !way.address : !a && !order.forgotten;
 
   async function act(step: 'confirm' | 'cancel' | 'forget', said: string, body: object = {}) {
     if (busy) return;
@@ -116,7 +119,7 @@ function Shown({ order, access, onChange, onStale }: { order: Order; access: str
         )}
       </section>
       {problem && <Problem problem={problem} />}
-      {order.parcels.map(p => <ParcelView key={p.id} parcel={p} many={order.parcels.length > 1} />)}
+      {order.parcels.map(p => <ParcelView key={p.id} parcel={p} many={order.parcels.length > 1} collect={collect} />)}
       <div className="pages-two">
         <section aria-labelledby="paid">
           <h2 id="paid">What you paid</h2>
@@ -150,12 +153,12 @@ function Shown({ order, access, onChange, onStale }: { order: Order; access: str
 const WAY: [ParcelState, string][] = [['new', 'Ordered'], ['packed', 'Packed'], ['sent', 'On its way'], ['delivered', 'Delivered']];
 const ENDED: Partial<Record<ParcelState, string>> = { waiting: 'Waiting for your payment', cancelled: 'Cancelled', returned: 'Sent back' };
 
-function ParcelView({ parcel: p, many }: { parcel: Parcel; many: boolean }) {
+function ParcelView({ parcel: p, many, collect }: { parcel: Parcel; many: boolean; collect: boolean }) {
   const { picture } = useSide(), money = useMoney(), when = useWhen(true), at = WAY.findIndex(([s]) => s === p.state);
   return (
     <section className="parcel" aria-label={`Parcel from ${p.artistName}`}>
       <h2>From <Go to={`/artists/${p.artistId}`}>{p.artistName}</Go></h2>
-      {at < 0 ? <p>{ENDED[p.state]}</p> : <ol className="way">{WAY.map(([s, name], i) => <li key={s} className={i <= at ? 'done' : undefined} aria-current={i === at ? 'step' : undefined}>{name}{i < at && <span className="unseen">, done</span>}</li>)}</ol>}
+      {at < 0 ? <p>{ENDED[p.state]}</p> : <ol className="way">{WAY.map(([s, name], i) => <li key={s} className={i <= at ? 'done' : undefined} aria-current={i === at ? 'step' : undefined}>{(collect && COLLECT_STATES[s]) || name}{i < at && <span className="unseen">, done</span>}</li>)}</ol>}
       {p.tracking && <Notice title="Tracking">{p.tracking}</Notice>}
       <ul className="rows">
         {p.lines.map(l => (

@@ -24,8 +24,8 @@ A small shop platform for independent artists. Buyers type a feeling and see art
 - Nobody has seen any page in a browser. The 133 browser tests are written but have never run.
 - No Docker image has been built. The GitHub workflows have never run.
 - The separate break-in review has not been done.
-- The free public demo does not exist yet. It needs a stand-in for the services that runs in the browser (`web/src/demo`, `web/sites/demo`), checked against `contract/search-cases.json` and `contract/pricing-cases.json`.
-- README, license, security and contributor guides are not written.
+- The free public demo is built (`web/src/demo`) but has not been checked by eye.
+- README, license (MIT, to be confirmed), security and contributor guides are drafts.
 - No sample orders, so sales start at zero.
 - Never tried on a real iPhone.
 
