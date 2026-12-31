@@ -1,0 +1,8 @@
+@import "../studio/staff/staff.css";
+
+.office .search { display: flex; align-items: end; gap: 12px; max-width: 560px; }
+.office .search .field { flex: 1; min-width: 0; }
+.office .search input { appearance: none; }
+.office .table ul { display: grid; gap: var(--s1); }
+.office .tile .facts { margin-top: var(--s2); }
+@media (max-width: 699px) { .office .table td > ul { text-align: right; } }

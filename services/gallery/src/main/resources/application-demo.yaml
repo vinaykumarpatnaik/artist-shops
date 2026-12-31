@@ -1,0 +1,14 @@
+# Working local values. Nothing here is a secret, so never use this profile for a real gallery.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/gallery}
+    username: ${DB_USER:shops}
+    password: ${DB_PASSWORD:shops}
+shops:
+  service-key: ${SERVICE_KEY:demo-service-key-not-a-secret}
+  auth:
+    jwks-uri: ${AUTH_JWKS_URI:http://127.0.0.1:${server.port}/internal/jwks}
+    issuer: ${AUTH_ISSUER:http://127.0.0.1:8081}
+    audience: ${AUTH_AUDIENCE:artist-shops}
+  gallery:
+    demo: true

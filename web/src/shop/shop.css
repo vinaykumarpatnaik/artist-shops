@@ -1,0 +1,172 @@
+/* The buyer's side. The page stays black and white so the art brings the color. */
+.shop .wrap { padding-left: max(var(--s4), env(safe-area-inset-left)); padding-right: max(var(--s4), env(safe-area-inset-right)); }
+.shop main { min-height: 70vh; }
+.shop .page { display: grid; gap: var(--s5); padding-block: var(--s5) var(--s7); }
+.shop .page > * { min-width: 0; }
+.shop .page > .button, .shop .page > p > .button { justify-self: start; }
+.shop .stack { display: grid; gap: var(--s6); }
+.shop .stack > * { min-width: 0; }
+.shop .many { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: var(--s2); padding-inline: 6px; border-radius: var(--r-pill); background: var(--ink); color: var(--canvas); font: var(--small); font-weight: 700; }
+.shop .foot { display: flex; flex-wrap: wrap; gap: 0 var(--s4); padding-block: var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); }
+.shop .foot a { display: inline-flex; align-items: center; min-height: 44px; font: var(--small); color: var(--ink-soft); text-decoration: none; }
+.shop .foot a:hover { color: var(--blue-text); }
+.shop .busy { opacity: .6; }
+
+/* The search box */
+.shop .ask-tile { display: grid; gap: var(--s5); padding-block: var(--s7); }
+.shop .ask-tile.small { padding-block: var(--s4); }
+.shop .ask-tile h1 { font: var(--hero); max-width: 12em; }
+.shop .search { display: flex; align-items: end; gap: 12px; }
+.shop .search .field { flex: 1; min-width: 0; gap: var(--s2); }
+.shop .search .field label { font-weight: 500; }
+.shop .search input { min-height: 64px; padding-inline: var(--s4); border: 0; border-radius: var(--r-pill); background: var(--on-feature); color: var(--feature); font: var(--lede); appearance: none; }
+.shop .search input::placeholder { color: var(--feature-inner); opacity: .7; }
+.shop .search input::-webkit-search-cancel-button { appearance: none; }
+.shop .search .button { min-height: 64px; padding-inline: var(--s5); white-space: nowrap; }
+.shop .small .search input, .shop .small .search .button { min-height: 56px; }
+.shop .feelings { gap: var(--s2); }
+
+/* What was understood, and the few ways to narrow it */
+.shop .chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.shop .chips .button { min-height: 44px; padding: var(--s2) var(--s3); }
+.shop .chips svg { width: 16px; height: 16px; stroke: var(--blue-text); stroke-width: 2; stroke-linecap: round; }
+.shop .ignored { margin-top: var(--s3); }
+.shop .narrow { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)) auto; justify-content: start; align-items: end; gap: var(--s3); margin-top: var(--s4); }
+.shop .narrow .field label { font: var(--small); font-weight: 600; }
+.shop .narrow .pick label { min-height: 48px; }
+.shop .found { font: var(--tile-title); margin-block: var(--s5) var(--s3); }
+
+/* The wall. Twelve columns; hang.ts picks each work's columns and the share of them its picture fills. */
+.shop .band { background: var(--wall); padding-block: var(--s6); margin-top: var(--s5); --ink-soft: var(--ink-body); }
+.shop .band + .band { margin-top: 0; padding-top: 0; }
+.shop .band .wrap > h2 { margin-bottom: var(--s5); }
+.shop .band .empty { border: 0; }
+.shop .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s7); }
+.shop .wall li { position: relative; display: grid; grid-row: span 2; grid-template-rows: auto auto; row-gap: var(--s4); min-width: 0; }
+@supports (grid-template-rows: subgrid) { .shop .wall li { grid-template-rows: subgrid; } }
+.shop .hung { display: grid; place-items: center; }
+.shop .hung img { height: auto; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 10px 24px rgb(0 0 0 / .1); }
+.shop .label { font: var(--small); text-align: center; padding-inline: var(--s2); }
+.shop .label h2, .shop .label h3 { font: 700 1.0625rem/1.3 var(--font); letter-spacing: -0.01em; }
+.shop .label h2 a, .shop .label h3 a { color: inherit; text-decoration: none; }
+.shop .label h2 a::after, .shop .label h3 a::after { content: ""; position: absolute; inset: 0; }
+.shop .label p > a { position: relative; z-index: 1; display: inline-block; padding-block: var(--s1); color: inherit; }
+.shop .wall li:hover :is(h2, h3) a { color: var(--blue-text); }
+.shop .label .price { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+.shop .price { font-weight: 600; color: var(--ink); }
+.shop .why { margin-top: var(--s1); text-wrap: balance; }
+.shop .onward, .shop .pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); margin-top: var(--s7); }
+.shop .nudge { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
+
+/* One work */
+.shop .show img { width: 100%; max-height: min(72vh, 720px); object-fit: contain; filter: drop-shadow(0 10px 20px rgb(0 0 0 / .14)); }
+.shop .band:has(.show) { margin-top: 0; }
+.shop .band + .stack { padding-block: var(--s6); }
+.shop .stack + .band { margin-top: 0; }
+.shop .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.shop .buy { display: grid; gap: var(--s4); }
+.shop .buy .lede { margin-top: calc(-1 * var(--s3)); }
+.shop .buy .pick label .soft { margin-left: var(--s2); }
+.shop .words { display: grid; gap: var(--s3); margin-bottom: var(--s5); }
+.shop .words blockquote { margin: 0; display: grid; gap: var(--s3); font: var(--lede); color: var(--ink); text-wrap: pretty; }
+.shop .inline { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.shop .room { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--s5); align-items: center; }
+.shop .room > div { display: grid; gap: var(--s4); }
+.shop .room h2 + p { margin-top: calc(-1 * var(--s3)); }
+.shop .room svg { display: block; width: 100%; border-radius: var(--r-card); }
+.shop .room .paint { fill: var(--wall); }
+[data-theme="dark"] .shop .room .paint { fill: var(--feature-inner); }
+.shop .room .floor, .shop .room .furniture { fill: var(--canvas); stroke: var(--on-feature-soft); stroke-width: 1; }
+.shop .room .shade { fill: rgb(0 0 0 / .22); }
+
+/* Artists */
+.shop .rows > li { border-top: 1px solid var(--hairline); padding-block: var(--s3); }
+.shop .rows > li:last-child { border-bottom: 1px solid var(--hairline); }
+.shop .people > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: center; padding-block: var(--s4); }
+.shop .people a { color: inherit; }
+.shop .peek { display: flex; gap: var(--s2); }
+.shop .peek img, .shop .line img { width: 96px; height: 96px; object-fit: contain; background: var(--wall); padding: var(--s2); border-radius: 14px; }
+.shop .story { gap: var(--s4); max-width: calc(720px + 2 * var(--s4)); margin-inline: auto; }
+.shop .story .told { font: 400 1.5rem/1.5 var(--font); color: var(--ink); text-wrap: pretty; }
+
+/* Basket and checkout */
+.shop .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--s6); align-items: start; }
+.shop .sums { --warn: #ff8a80; position: sticky; top: var(--s3); display: grid; gap: var(--s4); }
+.shop .sums .button { width: 100%; }
+.shop .sums .notice .button, .shop .sums .fix .button { width: auto; }
+.shop .line { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px var(--s3); align-items: center; }
+.shop .line > .buttons, .shop .line > .fix { grid-column: 2 / -1; align-items: center; }
+.shop .rows { margin-block: var(--s3); }
+.shop .rows h3 a { color: inherit; text-decoration: none; }
+.shop .rows h3 a:hover { color: var(--blue-text); }
+.shop .fix { display: grid; gap: var(--s2); justify-items: start; }
+.shop .lost, .shop .help { display: grid; gap: var(--s3); }
+.shop .help:empty { display: none; }
+.shop .brief { display: grid; gap: var(--s2); font: var(--small); }
+.shop .brief li { display: flex; justify-content: space-between; gap: var(--s3); }
+.shop .form h2:not(:first-child) { margin-top: var(--s4); }
+.shop .form .pick .soft { margin-left: var(--s2); }
+
+/* An order. The dot is the sticker a gallery presses onto the label when a work is sold. */
+.shop .yours { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+.shop .yours > div:first-of-type { flex: 1 1 280px; display: grid; gap: var(--s2); }
+.shop .yours h1 { font: var(--hero); }
+.shop .dot { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--blue); }
+.shop .way { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s3); font: var(--small); color: var(--ink-soft); }
+.shop .way li { border-top: 4px solid var(--hairline); padding-top: var(--s2); }
+.shop .way .done { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.shop .parcel .notice { margin-top: var(--s4); }
+.shop .dated { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: baseline; }
+.shop .dated > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; justify-self: start; }
+.shop .part { display: block; }
+.shop .pages-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+.shop .pages-two h2 { margin-bottom: var(--s3); }
+.shop summary { display: flex; align-items: center; min-height: 44px; width: fit-content; color: var(--blue-text); cursor: pointer; }
+.shop summary::after { content: "+"; margin-left: var(--s2); }
+.shop [open] > summary::after { content: "−"; }
+.shop .about section { max-width: 680px; }
+.shop .about h2 { margin-bottom: var(--s2); }
+
+@media (max-width: 899px) {
+  .shop .split, .shop .work, .shop .room { grid-template-columns: minmax(0, 1fr); }
+  .shop .sums { position: static; }
+  .shop .narrow { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+}
+@media (max-width: 699px) {
+  .shop .ask-tile { padding-block: var(--s6); }
+  .shop .ask-tile:not(.small) .search { display: grid; align-items: stretch; }
+  .shop .search .button { padding-inline: var(--s4); }
+  .shop .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s3); }
+  .shop .wall li { grid-column: auto; }
+  .shop .wall .hung img { width: 100%; }
+  .shop .label { padding-inline: 0; }
+  .shop .people > li, .shop .pages-two { grid-template-columns: minmax(0, 1fr); }
+  .shop .dated { grid-template-columns: minmax(0, 1fr); }
+  .shop .line { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  .shop .line img { width: 72px; height: 72px; }
+  .shop .line > .buttons, .shop .line > .fix { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .shop .small .search { display: grid; align-items: stretch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shop .fresh .dot { animation: press .6s cubic-bezier(.3, .9, .4, 1) .25s both; }
+  @keyframes press { 0% { transform: translateY(-48px) scale(1.8); opacity: 0; } 60% { transform: scale(.88); opacity: 1; } 100% { transform: none; } }
+  .shop .hung img { transition: transform .2s ease-out; }
+  .shop .wall li:active .hung img { transform: scale(.98); }
+}
+
+/* Columns and picture widths, as classes because the content policy allows no style attributes. Phones ignore them. */
+@media (min-width: 700px) {
+  .shop .span-3 { grid-column: span 3; } .shop .span-4 { grid-column: span 4; } .shop .span-5 { grid-column: span 5; } .shop .span-6 { grid-column: span 6; } .shop .span-7 { grid-column: span 7; } .shop .span-8 { grid-column: span 8; } .shop .span-9 { grid-column: span 9; } .shop .span-12 { grid-column: span 12; }
+  .shop .w-1 { width: 1%; } .shop .w-2 { width: 2%; } .shop .w-3 { width: 3%; } .shop .w-4 { width: 4%; } .shop .w-5 { width: 5%; } .shop .w-6 { width: 6%; } .shop .w-7 { width: 7%; } .shop .w-8 { width: 8%; } .shop .w-9 { width: 9%; } .shop .w-10 { width: 10%; }
+  .shop .w-11 { width: 11%; } .shop .w-12 { width: 12%; } .shop .w-13 { width: 13%; } .shop .w-14 { width: 14%; } .shop .w-15 { width: 15%; } .shop .w-16 { width: 16%; } .shop .w-17 { width: 17%; } .shop .w-18 { width: 18%; } .shop .w-19 { width: 19%; } .shop .w-20 { width: 20%; }
+  .shop .w-21 { width: 21%; } .shop .w-22 { width: 22%; } .shop .w-23 { width: 23%; } .shop .w-24 { width: 24%; } .shop .w-25 { width: 25%; } .shop .w-26 { width: 26%; } .shop .w-27 { width: 27%; } .shop .w-28 { width: 28%; } .shop .w-29 { width: 29%; } .shop .w-30 { width: 30%; }
+  .shop .w-31 { width: 31%; } .shop .w-32 { width: 32%; } .shop .w-33 { width: 33%; } .shop .w-34 { width: 34%; } .shop .w-35 { width: 35%; } .shop .w-36 { width: 36%; } .shop .w-37 { width: 37%; } .shop .w-38 { width: 38%; } .shop .w-39 { width: 39%; } .shop .w-40 { width: 40%; }
+  .shop .w-41 { width: 41%; } .shop .w-42 { width: 42%; } .shop .w-43 { width: 43%; } .shop .w-44 { width: 44%; } .shop .w-45 { width: 45%; } .shop .w-46 { width: 46%; } .shop .w-47 { width: 47%; } .shop .w-48 { width: 48%; } .shop .w-49 { width: 49%; } .shop .w-50 { width: 50%; }
+  .shop .w-51 { width: 51%; } .shop .w-52 { width: 52%; } .shop .w-53 { width: 53%; } .shop .w-54 { width: 54%; } .shop .w-55 { width: 55%; } .shop .w-56 { width: 56%; } .shop .w-57 { width: 57%; } .shop .w-58 { width: 58%; } .shop .w-59 { width: 59%; } .shop .w-60 { width: 60%; }
+  .shop .w-61 { width: 61%; } .shop .w-62 { width: 62%; } .shop .w-63 { width: 63%; } .shop .w-64 { width: 64%; } .shop .w-65 { width: 65%; } .shop .w-66 { width: 66%; } .shop .w-67 { width: 67%; } .shop .w-68 { width: 68%; } .shop .w-69 { width: 69%; } .shop .w-70 { width: 70%; }
+  .shop .w-71 { width: 71%; } .shop .w-72 { width: 72%; } .shop .w-73 { width: 73%; } .shop .w-74 { width: 74%; } .shop .w-75 { width: 75%; } .shop .w-76 { width: 76%; } .shop .w-77 { width: 77%; } .shop .w-78 { width: 78%; } .shop .w-79 { width: 79%; } .shop .w-80 { width: 80%; }
+  .shop .w-81 { width: 81%; } .shop .w-82 { width: 82%; } .shop .w-83 { width: 83%; } .shop .w-84 { width: 84%; } .shop .w-85 { width: 85%; } .shop .w-86 { width: 86%; } .shop .w-87 { width: 87%; } .shop .w-88 { width: 88%; } .shop .w-89 { width: 89%; } .shop .w-90 { width: 90%; }
+  .shop .w-91 { width: 91%; } .shop .w-92 { width: 92%; } .shop .w-93 { width: 93%; } .shop .w-94 { width: 94%; } .shop .w-95 { width: 95%; } .shop .w-96 { width: 96%; } .shop .w-97 { width: 97%; } .shop .w-98 { width: 98%; } .shop .w-99 { width: 99%; } .shop .w-100 { width: 100%; }
+}

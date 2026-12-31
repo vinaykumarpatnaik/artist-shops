@@ -1,0 +1,18 @@
+{
+  "artists": [{ "id": "demo-artist", "name": "Demo Artist", "place": "Somewhere", "line": "Small things.", "story": "I make small things.", "active": true, "version": 1 }],
+  "people": [
+    { "email": "demo.artist@example.test", "name": "Demo Artist", "role": "artist", "artistId": "demo-artist" },
+    { "email": "demo.owner@example.test", "name": "Demo Owner", "role": "owner", "artistId": null }
+  ],
+  "works": [
+    { "id": "small-boat", "artistId": "demo-artist", "artistName": "Demo Artist", "title": "Small boat", "kind": "print", "medium": "Linocut", "year": 2024, "words": "A boat.",
+      "image": "art/small-boat.svg", "alt": "A boat", "width": 200, "height": 200, "feelings": ["calm"], "colors": ["blue"], "subjects": ["boat"],
+      "state": "live", "publishedAt": 1760000000000, "version": 1,
+      "choices": [
+        { "sku": "small-boat-original", "label": "Original", "width": 200, "height": 200, "price": 9000, "stock": 1, "edition": null },
+        { "sku": "small-boat-print", "label": "Print", "width": 100, "height": 100, "price": 2000, "stock": 9, "edition": 20 }
+      ] },
+    { "id": "small-draft", "artistId": "demo-artist", "artistName": "Demo Artist", "title": "Small draft", "kind": "print", "medium": "", "year": 2024, "words": "",
+      "image": "", "alt": "", "width": 0, "height": 0, "feelings": [], "colors": [], "subjects": [], "state": "draft", "publishedAt": null, "version": 1, "choices": [] }
+  ]
+}

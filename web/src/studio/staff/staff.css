@@ -1,0 +1,48 @@
+/* What the artist's and the owner's side share: calm pages, ruled rows, and forms that fit a thumb. */
+:is(.studio, .office) .wrap { padding-left: max(var(--s4), env(safe-area-inset-left)); padding-right: max(var(--s4), env(safe-area-inset-right)); }
+:is(.studio, .office) main { display: grid; gap: var(--s6); align-content: start; min-height: 70vh; padding-block: var(--s5) var(--s7); }
+:is(.studio, .office) main > * { min-width: 0; }
+:is(.studio, .office) main > .button { justify-self: start; }
+:is(.studio, .office) nav { display: flex; }
+:is(.studio, .office) nav [aria-current="page"] { font-weight: 700; }
+:is(.studio, .office) section { display: grid; gap: var(--s3); align-content: start; }
+:is(.studio, .office) section > * { min-width: 0; }
+:is(.studio, .office) section > .button { justify-self: start; }
+:is(.studio, .office) :is(.lead, .door) { display: grid; gap: var(--s3); }
+:is(.studio, .office) .door { gap: var(--s4); max-width: 640px; padding-top: var(--s5); }
+:is(.studio, .office) .door > .button { justify-self: start; }
+:is(.studio, .office) .across { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:is(.studio, .office) .tile { gap: var(--s4); padding: var(--s6); }
+:is(.studio, .office) .halves { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+:is(.studio, .office) .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom)); }
+:is(.studio, .office) .foot .button { font: var(--small); font-weight: 600; }
+:is(.studio, .office) .place { display: grid; gap: var(--s2); min-width: 0; scroll-margin-block: 96px 160px; }
+
+/* Ruled rows */
+:is(.studio, .office) .rows { border-top: 1px solid var(--hairline); }
+:is(.studio, .office) .rows > li { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: var(--s3); align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--hairline); }
+:is(.studio, .office) .rows.people > li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+:is(.studio, .office) .rows.lines > li { grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; }
+:is(.studio, .office) .rows.lines > li > span { color: var(--ink); }
+:is(.studio, .office) .rows a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+:is(.studio, .office) :is(.lines, .piece) img, :is(.studio, .office) .blank { width: 64px; height: 64px; padding: var(--s1); object-fit: contain; background: var(--wall); border-radius: var(--s2); }
+:is(.studio, .office) address { font-style: normal; color: var(--ink); }
+:is(.studio, .office) address span { display: block; }
+:is(.studio, .office) .said { white-space: pre-line; }
+:is(.studio, .office) .quieter { gap: 0 var(--s4); margin-left: calc(-1 * var(--s2)); }
+
+@media (max-width: 599px) {
+  /* Links stay in sight on a phone: they get a row of their own, and light or dark stays at the far right. */
+  :is(.studio, .office) .top { flex-wrap: wrap; column-gap: var(--s3); row-gap: 0; padding-top: var(--s2); }
+  :is(.studio, .office) .top-end { display: contents; }
+  :is(.studio, .office) .top > a:not(.skip) { flex: 1; min-width: 0; }
+  :is(.studio, .office) .top .icon-button { flex: none; margin-right: -10px; }
+  :is(.studio, .office) .top nav { order: 3; flex-basis: 100%; gap: var(--s3); border-bottom: 1px solid var(--hairline); }
+  :is(.studio, .office) .top nav a { padding-inline: 0; margin-right: var(--s2); }
+}
+@media (max-width: 699px) {
+  :is(.studio, .office) .halves { grid-template-columns: minmax(0, 1fr); }
+  :is(.studio, .office) .tile { padding: var(--s4); }
+  :is(.studio, .office) .rows:not(.people, .lines) > li { grid-template-columns: 6.5em minmax(0, 1fr); }
+  :is(.studio, .office) .ask > div { padding: var(--s4); }
+}

@@ -1,0 +1,14 @@
+*
+!pom.xml
+!services
+!contract
+!web
+**/target
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+**/.env*
+**/.DS_Store
+web/e2e
+web/tests

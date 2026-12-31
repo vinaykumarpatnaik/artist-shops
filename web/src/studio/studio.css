@@ -1,0 +1,38 @@
+@import "./staff/staff.css";
+
+.studio .now { justify-items: start; gap: var(--s3); }
+.studio .now .figure { font: var(--hero); }
+.studio .now .buttons { margin-top: var(--s2); }
+
+/* Works */
+.studio .table .piece { gap: var(--s3); min-height: 64px; }
+.studio .stocks { display: grid; gap: var(--s2); }
+.studio .stocks li { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+
+/* The form of a work */
+.studio main > form:not(.form) { display: grid; gap: var(--s6); }
+.studio main > form > section, .studio .choice { gap: var(--s4); }
+.studio .choice { display: grid; padding-block: var(--s4); border-top: 1px solid var(--hairline); }
+.studio .choice > .button { justify-self: start; margin-left: calc(-1 * var(--s2)); }
+.studio .choice .field > .count { justify-self: start; }
+.studio .pair { align-items: start; }
+.studio details > .form { padding-top: var(--s3); }
+.studio summary { min-height: 44px; padding-block: 10px; color: var(--blue-text); font-weight: 600; cursor: pointer; }
+.studio .asks { display: grid; justify-items: start; }
+.studio .asks .button { text-align: left; justify-content: flex-start; padding-inline: 0; }
+/* A picture hangs on the wall here too, never cut. */
+.studio .hung { display: grid; place-items: center; min-height: 200px; padding: var(--s5); background: var(--wall); border-radius: var(--r-card); }
+.studio .hung img { width: auto; max-height: 420px; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 10px 24px rgb(0 0 0 / .1); }
+.studio .ask .hung img { max-height: 280px; }
+.studio label.button { position: relative; cursor: pointer; }
+.studio label.button:has(:focus-visible) { outline: 3px solid var(--blue-text); outline-offset: 3px; }
+/* A computer's camera is no use for this. */
+@media not all and (pointer: coarse) { .studio label.camera { display: none; } }
+
+/* Saving is always in reach, however long the form is. */
+.studio main > form > .bar { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 12px; padding-block: var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--canvas); border-top: 1px solid var(--hairline); }
+.studio .bar > div:empty { display: none; }
+@media (max-width: 699px) {
+  .studio .stocks { flex: 1; max-width: 260px; }
+  .studio main > form > .bar .notice { max-height: 40vh; overflow: auto; }
+}

@@ -1,0 +1,1361 @@
+{
+  "artists": [
+    {
+      "id": "teodora-vasik",
+      "name": "Teodora Vasik",
+      "place": "Eastport, Maine",
+      "line": "Paintings of water, built from a few thousand short marks.",
+      "story": "I spent eleven years drawing depth charts for a harbor office. You learn to see the sea as a stack of lines, each one saying how far down the bottom is. When the office closed I kept the habit and lost the numbers. I mix about nine colors in the morning and put them down in short strokes, always along the line of equal depth, never across it. A large painting takes some three thousand strokes and most of a month. My left shoulder can tell you which month. I stop when the water looks as if it would carry on without me.",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "joaquim-threlfall",
+      "name": "Joaquim Threlfall",
+      "place": "Leith, Scotland",
+      "line": "Pen drawings of rooms after everyone has gone to bed.",
+      "story": "I drove a night bus for nine years, the 1:40 out to the hospital and back. From the cab you see a lot of lit windows and hardly any people. I started drawing the rooms from memory in the break hut, on the backs of timesheets. I still work at night, at my own kitchen table, with one steel nib and a bottle of black. I never draw the light. I draw everything the light is not touching and leave the paper alone where the lamp is. If I get a line wrong it stays, because the next line has to live with it.",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "seun-brandvold",
+      "name": "Seun Brandvold",
+      "place": "Savannah, Georgia",
+      "line": "Lino blocks of whatever is growing within a mile of the house.",
+      "story": "My grandmother kept a seed ledger, and in the margins she drew each plant with a carpenter pencil so she could find it again. I have the ledger. I cannot draw like that, but I can cut. I pick something on my walk, stand it in a jar, and carve it the same day before it droops. Every print is rubbed by hand with the back of a wooden spoon, so no two are equally dark. I leave the little ridges the gouge makes. They are the only record of how fast I was going, and on hot days I go very fast.",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "hanneke-obuya",
+      "name": "Hanneke Obuya",
+      "place": "Groningen, Netherlands",
+      "line": "Flat weavings that start as a grid and lose their patience.",
+      "story": "I trained as a railway timetable planner, which is weaving with trains. One winter I bought a secondhand loom because it was cheaper than the heating, and it stood so close to the stove that both were useful. I plan each piece on squared paper, one square for every crossing. Then somewhere around row forty I see something better and stop looking at the paper. My wool comes from two farms and I dye it in the bath, so the blue changes a little from pot to pot. I like cloth that has clearly been argued with. All of it can be touched.",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "pilar-dhaliwal",
+      "name": "Pilar Dhaliwal",
+      "place": "Tucson, Arizona",
+      "line": "Animals and groceries, cut from painted paper with very large scissors.",
+      "story": "I teach seven year olds, and they are strict. If a bird looks bored they tell you. I began cutting paper at the back of the classroom to keep my hands busy during quiet reading, using the good tailoring shears so that I could not be too careful. I paint the sheets first, leave them on the washing line, and cut without drawing anything. The shapes come out a bit wrong and that is when they start to have a personality. Nothing is glued until the whole class has voted. The heron won by a mile.",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "eirlys-nakamba",
+      "name": "Eirlys Nakamba",
+      "place": "Machynlleth, Wales",
+      "line": "Hills and weather, made by tearing paper toward me.",
+      "story": "I deliver post to forty-one farms, so I see the same hills six days a week and they are never the same color twice. I write the color on my hand: wet slate, old tea, inside of a shell. In the evening I wash big sheets of cotton paper to match and tear them while they are still a little damp. If you pull the sheet toward you, the white middle of the paper shows along the edge. If you push it away, it hides. That one white line does all my drawing for me. I own scissors, but only for parcels.",
+      "active": true,
+      "version": 1
+    }
+  ],
+  "people": [
+    {
+      "email": "owner@pretend.example",
+      "name": "Marit Fenwright",
+      "role": "owner",
+      "artistId": null
+    },
+    {
+      "email": "teodora@pretend.example",
+      "name": "Teodora Vasik",
+      "role": "artist",
+      "artistId": "teodora-vasik"
+    },
+    {
+      "email": "joaquim@pretend.example",
+      "name": "Joaquim Threlfall",
+      "role": "artist",
+      "artistId": "joaquim-threlfall"
+    },
+    {
+      "email": "seun@pretend.example",
+      "name": "Seun Brandvold",
+      "role": "artist",
+      "artistId": "seun-brandvold"
+    },
+    {
+      "email": "hanneke@pretend.example",
+      "name": "Hanneke Obuya",
+      "role": "artist",
+      "artistId": "hanneke-obuya"
+    },
+    {
+      "email": "pilar@pretend.example",
+      "name": "Pilar Dhaliwal",
+      "role": "artist",
+      "artistId": "pilar-dhaliwal"
+    },
+    {
+      "email": "eirlys@pretend.example",
+      "name": "Eirlys Nakamba",
+      "role": "artist",
+      "artistId": "eirlys-nakamba"
+    }
+  ],
+  "works": [
+    {
+      "id": "slack-water-before-six",
+      "artistId": "teodora-vasik",
+      "artistName": "Teodora Vasik",
+      "title": "Slack water before six",
+      "kind": "painting",
+      "medium": "Acrylic on birch panel",
+      "year": 2025,
+      "words": "For about twenty minutes the bay stops deciding. I painted the sandbar as I saw it from the fish dock, a long pale bend with the last warm light on it, and let the water get deeper and bluer on both sides.",
+      "image": "art/slack-water-before-six.svg",
+      "alt": "A pale sandbar the color of peach curves from left to right between bands of light and deep blue water, all painted in short strokes.",
+      "width": 900,
+      "height": 600,
+      "feelings": [
+        "calm",
+        "dreamy"
+      ],
+      "colors": [
+        "blue",
+        "white"
+      ],
+      "subjects": [
+        "water",
+        "sandbar",
+        "bay",
+        "sea",
+        "morning"
+      ],
+      "state": "live",
+      "publishedAt": 1770822000000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "SLACK-01-O",
+          "label": "Original",
+          "width": 900,
+          "height": 600,
+          "price": 88000,
+          "stock": 0,
+          "edition": null
+        },
+        {
+          "sku": "SLACK-01-L",
+          "label": "Large print",
+          "width": 600,
+          "height": 400,
+          "price": 14000,
+          "stock": 23,
+          "edition": 50
+        },
+        {
+          "sku": "SLACK-01-S",
+          "label": "Small print",
+          "width": 300,
+          "height": 200,
+          "price": 4800,
+          "stock": 96,
+          "edition": 150
+        }
+      ]
+    },
+    {
+      "id": "the-pull-under-the-pier",
+      "artistId": "teodora-vasik",
+      "artistName": "Teodora Vasik",
+      "title": "The pull under the pier",
+      "kind": "painting",
+      "medium": "Acrylic on birch panel",
+      "year": 2026,
+      "words": "There is a post under the old pier where the current turns back on itself. I leaned over the rail with a flashlight in November and the foam was drawing this spiral again and again. I used nearly a whole tube of black.",
+      "image": "art/the-pull-under-the-pier.svg",
+      "alt": "Dark navy and black water turning in a spiral, with thin broken lines of pale foam winding in toward the center.",
+      "width": 500,
+      "height": 750,
+      "feelings": [
+        "moody",
+        "bold"
+      ],
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "subjects": [
+        "water",
+        "spiral",
+        "night",
+        "foam",
+        "pier"
+      ],
+      "state": "live",
+      "publishedAt": 1795543200000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "PULL-01-O",
+          "label": "Original",
+          "width": 500,
+          "height": 750,
+          "price": 72000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "PULL-01-P",
+          "label": "Print",
+          "width": 400,
+          "height": 600,
+          "price": 11000,
+          "stock": 41,
+          "edition": 60
+        }
+      ]
+    },
+    {
+      "id": "pink-sand-two-pools",
+      "artistId": "teodora-vasik",
+      "artistName": "Teodora Vasik",
+      "title": "Pink sand, two pools",
+      "kind": "painting",
+      "medium": "Acrylic on paper",
+      "year": 2026,
+      "words": "A small study I made sitting on a cooler with the paper on my knees. The tide had left two pools and one thin stream trying to get back to the sea. The sand really was that pink, for about as long as a sandwich.",
+      "image": "art/pink-sand-two-pools.svg",
+      "alt": "Two blue pools lie in rosy pink sand, and a stream runs from the larger one off the right edge of the picture.",
+      "width": 180,
+      "height": 130,
+      "feelings": [
+        "calm",
+        "dreamy"
+      ],
+      "colors": [
+        "pink",
+        "blue"
+      ],
+      "subjects": [
+        "beach",
+        "sand",
+        "pools",
+        "water",
+        "summer"
+      ],
+      "state": "live",
+      "publishedAt": 1783519200000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "POOLS-01-O",
+          "label": "Original",
+          "width": 180,
+          "height": 130,
+          "price": 16500,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "POOLS-01-P",
+          "label": "Print",
+          "width": 180,
+          "height": 130,
+          "price": 3600,
+          "stock": 72,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "red-tide-line",
+      "artistId": "teodora-vasik",
+      "artistName": "Teodora Vasik",
+      "title": "Red tide line",
+      "kind": "painting",
+      "medium": "Acrylic on birch panel",
+      "year": 2025,
+      "words": "I had a week of only wanting red, so I gave the bay one. The white is the line where two currents meet and refuse to mix. Everything below it is hot and quick, everything above it is cooling down.",
+      "image": "art/red-tide-line.svg",
+      "alt": "Strokes of bright and dark red sweep across a square, split by one jagged cream line that bends down from the left edge to the bottom.",
+      "width": 500,
+      "height": 500,
+      "feelings": [
+        "bold",
+        "moody"
+      ],
+      "colors": [
+        "red"
+      ],
+      "subjects": [
+        "water",
+        "current",
+        "abstract",
+        "waves"
+      ],
+      "state": "live",
+      "publishedAt": 1775145600000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "REDLINE-01-O",
+          "label": "Original",
+          "width": 500,
+          "height": 500,
+          "price": 56000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "REDLINE-01-P",
+          "label": "Print",
+          "width": 300,
+          "height": 300,
+          "price": 7200,
+          "stock": 57,
+          "edition": 80
+        }
+      ]
+    },
+    {
+      "id": "kitchen-twenty-past-two",
+      "artistId": "joaquim-threlfall",
+      "artistName": "Joaquim Threlfall",
+      "title": "Kitchen, twenty past two",
+      "kind": "drawing",
+      "medium": "Ink and one yellow wash on paper",
+      "year": 2025,
+      "words": "My own kitchen, the night my sister rang from the airport. I had made tea for two out of habit. The letter on the table is a gas bill, but it looks better if you do not know that.",
+      "image": "art/kitchen-twenty-past-two.svg",
+      "alt": "An ink drawing of a kitchen at night. A hanging lamp lights a round table with a cup and a letter, with two chairs, a shelf, and a moonlit window in shadow.",
+      "width": 300,
+      "height": 400,
+      "feelings": [
+        "cozy",
+        "moody"
+      ],
+      "colors": [
+        "black",
+        "white",
+        "yellow"
+      ],
+      "subjects": [
+        "kitchen",
+        "lamp",
+        "table",
+        "night",
+        "moon",
+        "chairs"
+      ],
+      "state": "live",
+      "publishedAt": 1768856400000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "KITCHEN-01-O",
+          "label": "Original",
+          "width": 300,
+          "height": 400,
+          "price": 42000,
+          "stock": 0,
+          "edition": null
+        },
+        {
+          "sku": "KITCHEN-01-L",
+          "label": "Large print",
+          "width": 300,
+          "height": 400,
+          "price": 6800,
+          "stock": 1,
+          "edition": 40
+        },
+        {
+          "sku": "KITCHEN-01-S",
+          "label": "Small print",
+          "width": 150,
+          "height": 200,
+          "price": 3200,
+          "stock": 64,
+          "edition": 120
+        }
+      ]
+    },
+    {
+      "id": "the-lamp-stays-on",
+      "artistId": "joaquim-threlfall",
+      "artistName": "Joaquim Threlfall",
+      "title": "The lamp stays on",
+      "kind": "drawing",
+      "medium": "Ink and one yellow wash on paper",
+      "year": 2026,
+      "words": "This is the chair at number 14, third stop from the end. Somebody always left the lamp on and a book open, and I never once saw who. I gave the chair a blanket because the winter was long.",
+      "image": "art/the-lamp-stays-on.svg",
+      "alt": "A buttoned armchair in ink with a striped blanket over one arm and an open book on the seat, under the yellow light of a tall reading lamp.",
+      "width": 130,
+      "height": 180,
+      "feelings": [
+        "cozy",
+        "calm"
+      ],
+      "colors": [
+        "black",
+        "white",
+        "yellow"
+      ],
+      "subjects": [
+        "armchair",
+        "lamp",
+        "book",
+        "reading",
+        "night"
+      ],
+      "state": "live",
+      "publishedAt": 1791316800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "LAMP-01-O",
+          "label": "Original",
+          "width": 130,
+          "height": 180,
+          "price": 19000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "LAMP-01-P",
+          "label": "Print",
+          "width": 130,
+          "height": 180,
+          "price": 2800,
+          "stock": 81,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "stairwell-with-no-one-on-it",
+      "artistId": "joaquim-threlfall",
+      "artistName": "Joaquim Threlfall",
+      "title": "Stairwell with no one on it",
+      "kind": "drawing",
+      "medium": "Ink and one pale wash on paper",
+      "year": 2024,
+      "words": "My first flat had one bulb for four floors. I drew the stairs from the side, as if somebody had sliced the building open. The boots at the bottom belonged to a neighbor I met twice. It took eleven evenings and one new nib.",
+      "image": "art/stairwell-with-no-one-on-it.svg",
+      "alt": "A tall ink drawing of a staircase zigzagging up through dark hatching, lit by a single bare bulb, with boots and an umbrella on the floor at the bottom.",
+      "width": 200,
+      "height": 500,
+      "feelings": [
+        "moody"
+      ],
+      "colors": [
+        "black",
+        "white"
+      ],
+      "subjects": [
+        "stairs",
+        "light bulb",
+        "boots",
+        "umbrella",
+        "night"
+      ],
+      "state": "live",
+      "publishedAt": 1773784800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "STAIR-01-O",
+          "label": "Original",
+          "width": 200,
+          "height": 500,
+          "price": 38000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "STAIR-01-P",
+          "label": "Print",
+          "width": 200,
+          "height": 500,
+          "price": 6400,
+          "stock": 29,
+          "edition": 50
+        }
+      ]
+    },
+    {
+      "id": "bath-blue-paper",
+      "artistId": "joaquim-threlfall",
+      "artistName": "Joaquim Threlfall",
+      "title": "Bath, blue paper",
+      "kind": "drawing",
+      "medium": "White ink on blue paper",
+      "year": 2026,
+      "words": "For once I drew the light and not the dark. White ink is slow and sulks in the pen, which suited a bath. The plant is my aunt's and has been in that bathroom longer than the taps have.",
+      "image": "art/bath-blue-paper.svg",
+      "alt": "A steaming bathtub drawn in white lines on deep blue paper, beside a window with a moon and stars, a candle on a stool, and a large potted plant.",
+      "width": 420,
+      "height": 297,
+      "feelings": [
+        "dreamy",
+        "calm"
+      ],
+      "colors": [
+        "blue",
+        "white"
+      ],
+      "subjects": [
+        "bath",
+        "bathroom",
+        "moon",
+        "window",
+        "plant",
+        "night"
+      ],
+      "state": "live",
+      "publishedAt": 1787857200000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "BATH-01-O",
+          "label": "Original",
+          "width": 420,
+          "height": 297,
+          "price": 46000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "BATH-01-P",
+          "label": "Print",
+          "width": 297,
+          "height": 210,
+          "price": 5400,
+          "stock": 48,
+          "edition": 75
+        }
+      ]
+    },
+    {
+      "id": "dahlia-all-elbows",
+      "artistId": "seun-brandvold",
+      "artistName": "Seun Brandvold",
+      "title": "Dahlia, all elbows",
+      "kind": "print",
+      "medium": "Lino print on cotton paper",
+      "year": 2026,
+      "words": "A dahlia the size of a dinner plate from the lot behind the tire shop. It had no manners at all, petals pushing in every direction. One block, one red, and a lot of short cuts running away from the middle.",
+      "image": "art/dahlia-all-elbows.svg",
+      "alt": "One huge red dahlia fills a red square, its layered petals outlined and lined with cream cuts that spray outward.",
+      "width": 400,
+      "height": 400,
+      "feelings": [
+        "bold"
+      ],
+      "colors": [
+        "red",
+        "white"
+      ],
+      "subjects": [
+        "flower",
+        "dahlia",
+        "petals",
+        "garden"
+      ],
+      "state": "live",
+      "publishedAt": 1788440400000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "DAHLIA-01-L",
+          "label": "Hand-pulled print",
+          "width": 400,
+          "height": 400,
+          "price": 12000,
+          "stock": 19,
+          "edition": 45
+        },
+        {
+          "sku": "DAHLIA-01-S",
+          "label": "Small print",
+          "width": 200,
+          "height": 200,
+          "price": 4200,
+          "stock": 53,
+          "edition": 90
+        }
+      ]
+    },
+    {
+      "id": "fig-second-proof",
+      "artistId": "seun-brandvold",
+      "artistName": "Seun Brandvold",
+      "title": "Fig, second proof",
+      "kind": "print",
+      "medium": "Two-block lino print on cotton paper",
+      "year": 2026,
+      "words": "The fig leans over my neighbor's fence, so I consider the low branches shared. Green from one block, brown fruit from another. In this proof the two finally line up. The first proof is lining a drawer.",
+      "image": "art/fig-second-proof.svg",
+      "alt": "A fig branch with large lobed dark green leaves and four brown figs, printed on cream paper with loose gouge marks around the edges.",
+      "width": 300,
+      "height": 400,
+      "feelings": [
+        "fresh",
+        "calm"
+      ],
+      "colors": [
+        "white",
+        "green"
+      ],
+      "subjects": [
+        "fig",
+        "leaves",
+        "fruit",
+        "plant",
+        "branch"
+      ],
+      "state": "draft",
+      "publishedAt": null,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "FIG-01-L",
+          "label": "Hand-pulled print",
+          "width": 300,
+          "height": 400,
+          "price": 9500,
+          "stock": 40,
+          "edition": 40
+        }
+      ]
+    },
+    {
+      "id": "fennel-by-the-ditch",
+      "artistId": "seun-brandvold",
+      "artistName": "Seun Brandvold",
+      "title": "Fennel by the ditch",
+      "kind": "print",
+      "medium": "Three-block lino print on cotton paper",
+      "year": 2025,
+      "words": "It comes up by itself where the road floods, and the whole ditch smells of licorice. I cut it on a very yellow evening. The long pale marks in the sky are where I let the gouge run without stopping.",
+      "image": "art/fennel-by-the-ditch.svg",
+      "alt": "Four fennel plants with wide seed heads and feathery green leaves stand against a bright yellow sky full of thin pale marks.",
+      "width": 200,
+      "height": 200,
+      "feelings": [
+        "fresh",
+        "hopeful"
+      ],
+      "colors": [
+        "yellow",
+        "green"
+      ],
+      "subjects": [
+        "fennel",
+        "plant",
+        "seeds",
+        "wildflower",
+        "evening"
+      ],
+      "state": "live",
+      "publishedAt": 1778760000000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "FENNEL-01-P",
+          "label": "Hand-pulled print",
+          "width": 200,
+          "height": 200,
+          "price": 5800,
+          "stock": 34,
+          "edition": 60
+        },
+        {
+          "sku": "FENNEL-01-C",
+          "label": "Card-size print",
+          "width": 100,
+          "height": 100,
+          "price": 1800,
+          "stock": 143,
+          "edition": 200
+        }
+      ]
+    },
+    {
+      "id": "moonflower-black-block",
+      "artistId": "seun-brandvold",
+      "artistName": "Seun Brandvold",
+      "title": "Moonflower, black block",
+      "kind": "print",
+      "medium": "Two-block lino print on cotton paper",
+      "year": 2026,
+      "words": "Moonflowers open at dusk in about the time it takes to boil an egg. I sat out with a headlamp and drew three of them before the moths took over. Everything white here was cut away. Everything black is the block I left alone.",
+      "image": "art/moonflower-black-block.svg",
+      "alt": "Three round white flowers with pink centers climb a vine with heart-shaped leaves, cut in white lines out of solid black.",
+      "width": 340,
+      "height": 500,
+      "feelings": [
+        "moody",
+        "bold"
+      ],
+      "colors": [
+        "black",
+        "white"
+      ],
+      "subjects": [
+        "flower",
+        "moonflower",
+        "vine",
+        "leaves",
+        "night",
+        "garden"
+      ],
+      "state": "live",
+      "publishedAt": 1793314800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "MOON-01-L",
+          "label": "Hand-pulled print",
+          "width": 340,
+          "height": 500,
+          "price": 13500,
+          "stock": 22,
+          "edition": 35
+        },
+        {
+          "sku": "MOON-01-S",
+          "label": "Small print",
+          "width": 170,
+          "height": 250,
+          "price": 4600,
+          "stock": 61,
+          "edition": 80
+        }
+      ]
+    },
+    {
+      "id": "four-fields-and-a-ditch",
+      "artistId": "hanneke-obuya",
+      "artistName": "Hanneke Obuya",
+      "title": "Four fields and a ditch",
+      "kind": "textile",
+      "medium": "Handwoven wool on cotton warp",
+      "year": 2025,
+      "words": "The view between two stations, folded flat. Stubble, pasture, plowed earth, something orange I never identified, and the ditch that everybody has to go around. I added the loose stitches last, where I had walked it.",
+      "image": "art/four-fields-and-a-ditch.svg",
+      "alt": "A woven landscape seen from above, with ochre, cream, green, rust, and brown fields divided by a winding blue ditch and two lines of loose stitching.",
+      "width": 900,
+      "height": 1200,
+      "feelings": [
+        "cozy",
+        "hopeful"
+      ],
+      "colors": [
+        "green",
+        "brown",
+        "yellow",
+        "orange"
+      ],
+      "subjects": [
+        "fields",
+        "farm",
+        "landscape",
+        "river",
+        "weaving"
+      ],
+      "state": "live",
+      "publishedAt": 1772528400000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "FIELDS-01-O",
+          "label": "Original",
+          "width": 900,
+          "height": 1200,
+          "price": 90000,
+          "stock": 1,
+          "edition": null
+        }
+      ]
+    },
+    {
+      "id": "nap-side-of-the-sky",
+      "artistId": "hanneke-obuya",
+      "artistName": "Hanneke Obuya",
+      "title": "Nap side of the sky",
+      "kind": "textile",
+      "medium": "Handwoven wool on cotton warp",
+      "year": 2026,
+      "words": "I made this for the wall above my niece's cot. Three clouds, each with its own idea of rain, and a moon that got up too early. She points at the yellow threads, so I kept them in this second one too.",
+      "image": "art/nap-side-of-the-sky.svg",
+      "alt": "A blue woven sky with three white clouds, short yellow threads of rain below each one, and a thin yellow moon at the top right.",
+      "width": 700,
+      "height": 700,
+      "feelings": [
+        "calm",
+        "playful",
+        "dreamy"
+      ],
+      "colors": [
+        "blue",
+        "white"
+      ],
+      "subjects": [
+        "clouds",
+        "moon",
+        "sky",
+        "nursery",
+        "baby",
+        "rain"
+      ],
+      "state": "live",
+      "publishedAt": 1780992000000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "NAP-01-O",
+          "label": "Original",
+          "width": 700,
+          "height": 700,
+          "price": 64000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "NAP-01-P",
+          "label": "Print of the weaving",
+          "width": 300,
+          "height": 300,
+          "price": 4500,
+          "stock": 77,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "ember-runner",
+      "artistId": "hanneke-obuya",
+      "artistName": "Hanneke Obuya",
+      "title": "Ember runner",
+      "kind": "textile",
+      "medium": "Handwoven wool on cotton warp",
+      "year": 2026,
+      "words": "Four coals from the stove, each cut down the middle with one half slipped. I wove the halves on different days and did not measure. The gold is the last of a yarn that I cannot dye again, and I have tried.",
+      "image": "art/ember-runner.svg",
+      "alt": "A tall woven panel of four split circles in red, orange, gold, and near black, with the left and right halves out of step.",
+      "width": 350,
+      "height": 1000,
+      "feelings": [
+        "bold"
+      ],
+      "colors": [
+        "red",
+        "black",
+        "orange"
+      ],
+      "subjects": [
+        "circles",
+        "fire",
+        "pattern",
+        "weaving",
+        "abstract"
+      ],
+      "state": "live",
+      "publishedAt": 1793872800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "EMBER-01-O",
+          "label": "Original",
+          "width": 350,
+          "height": 1000,
+          "price": 58000,
+          "stock": 1,
+          "edition": null
+        }
+      ]
+    },
+    {
+      "id": "gray-with-one-mistake",
+      "artistId": "hanneke-obuya",
+      "artistName": "Hanneke Obuya",
+      "title": "Gray with one mistake",
+      "kind": "textile",
+      "medium": "Handwoven wool on cotton warp",
+      "year": 2026,
+      "words": "Wool from five gray sheep, no dye at all, in squares that nearly match. I reached for the wrong spool in the third row and liked it. A small piece for a narrow bit of wall, or for someone who has had enough color for one day.",
+      "image": "art/gray-with-one-mistake.svg",
+      "alt": "A small woven checkerboard of pale, middle, and dark gray squares with a single bright yellow one.",
+      "width": 200,
+      "height": 200,
+      "feelings": [
+        "calm"
+      ],
+      "colors": [
+        "gray",
+        "white"
+      ],
+      "subjects": [
+        "squares",
+        "pattern",
+        "grid",
+        "weaving",
+        "abstract"
+      ],
+      "state": "live",
+      "publishedAt": 1790074800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "GRAY-01-O",
+          "label": "Original",
+          "width": 200,
+          "height": 200,
+          "price": 7800,
+          "stock": 1,
+          "edition": null
+        }
+      ]
+    },
+    {
+      "id": "three-pears-one-opinion",
+      "artistId": "pilar-dhaliwal",
+      "artistName": "Pilar Dhaliwal",
+      "title": "Three pears, one opinion",
+      "kind": "papercut",
+      "medium": "Cut painted paper",
+      "year": 2025,
+      "words": "The two at the back agree with each other about everything. The one in front is leaning because it has heard enough. I cut the pears before lunch and ate the models after, so there is no way to check.",
+      "image": "art/three-pears-one-opinion.svg",
+      "alt": "Three cut-paper pears, yellow, pale green, and dark green, lean together on a red-striped cloth in front of a pink wall.",
+      "width": 300,
+      "height": 300,
+      "feelings": [
+        "playful",
+        "fresh"
+      ],
+      "colors": [
+        "pink",
+        "green",
+        "yellow"
+      ],
+      "subjects": [
+        "pears",
+        "fruit",
+        "kitchen",
+        "food",
+        "still life"
+      ],
+      "state": "live",
+      "publishedAt": 1769792400000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "PEARS-01-O",
+          "label": "Original",
+          "width": 300,
+          "height": 300,
+          "price": 24000,
+          "stock": 0,
+          "edition": null
+        },
+        {
+          "sku": "PEARS-01-P",
+          "label": "Print",
+          "width": 200,
+          "height": 200,
+          "price": 3800,
+          "stock": 0,
+          "edition": 60
+        }
+      ]
+    },
+    {
+      "id": "whale-for-a-small-room",
+      "artistId": "pilar-dhaliwal",
+      "artistName": "Pilar Dhaliwal",
+      "title": "Whale for a small room",
+      "kind": "papercut",
+      "medium": "Cut painted paper",
+      "year": 2026,
+      "words": "A parent asked for a whale that would fit over a changing table and not frighten anyone. This one is mostly pleased to see the boat. The spots are the scraps from the holes in my paper punch, trimmed by a student with firm views.",
+      "image": "art/whale-for-a-small-room.svg",
+      "alt": "A smiling dark blue cut-paper whale with pale spots swims past a tiny red sailboat and two orange fish under a round yellow sun.",
+      "width": 500,
+      "height": 350,
+      "feelings": [
+        "playful",
+        "calm"
+      ],
+      "colors": [
+        "blue"
+      ],
+      "subjects": [
+        "whale",
+        "sea",
+        "boat",
+        "fish",
+        "nursery",
+        "animals"
+      ],
+      "state": "live",
+      "publishedAt": 1776794400000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "WHALE-01-O",
+          "label": "Original",
+          "width": 500,
+          "height": 350,
+          "price": 32000,
+          "stock": 0,
+          "edition": null
+        },
+        {
+          "sku": "WHALE-01-L",
+          "label": "Large print",
+          "width": 500,
+          "height": 350,
+          "price": 7500,
+          "stock": 46,
+          "edition": 80
+        },
+        {
+          "sku": "WHALE-01-S",
+          "label": "Small print",
+          "width": 250,
+          "height": 175,
+          "price": 3400,
+          "stock": 158,
+          "edition": 200
+        }
+      ]
+    },
+    {
+      "id": "tomato-season",
+      "artistId": "pilar-dhaliwal",
+      "artistName": "Pilar Dhaliwal",
+      "title": "Tomato season",
+      "kind": "papercut",
+      "medium": "Cut painted paper",
+      "year": 2026,
+      "words": "One slice of the first good tomato of the year, much larger than life because that is how it felt. Every seed is its own piece of paper. There are forty-eight, and I dropped the tray once.",
+      "image": "art/tomato-season.svg",
+      "alt": "A giant slice of red tomato in cut paper, with six seedy chambers, sits on a cream plate with green leaves and two small tomatoes on a pink table.",
+      "width": 250,
+      "height": 250,
+      "feelings": [
+        "bold",
+        "playful",
+        "fresh"
+      ],
+      "colors": [
+        "red",
+        "white",
+        "pink"
+      ],
+      "subjects": [
+        "tomato",
+        "food",
+        "kitchen",
+        "summer",
+        "vegetables"
+      ],
+      "state": "live",
+      "publishedAt": 1784818800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "TOMATO-01-O",
+          "label": "Original",
+          "width": 250,
+          "height": 250,
+          "price": 21000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "TOMATO-01-P",
+          "label": "Print",
+          "width": 250,
+          "height": 250,
+          "price": 4400,
+          "stock": 69,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "heron-in-borrowed-boots",
+      "artistId": "pilar-dhaliwal",
+      "artistName": "Pilar Dhaliwal",
+      "title": "Heron in borrowed boots",
+      "kind": "papercut",
+      "medium": "Cut painted paper",
+      "year": 2026,
+      "words": "Herons stand in cold water all day and nobody offers them anything. The boots are from our lost property box, size four. The frog was not planned. A boy in the second row said there had to be a witness.",
+      "image": "art/heron-in-borrowed-boots.svg",
+      "alt": "A tall gray-blue heron in bright yellow rubber boots stands among bulrushes, watched by a small green frog in the water.",
+      "width": 300,
+      "height": 600,
+      "feelings": [
+        "playful"
+      ],
+      "colors": [
+        "green",
+        "blue"
+      ],
+      "subjects": [
+        "heron",
+        "bird",
+        "boots",
+        "frog",
+        "animals",
+        "pond"
+      ],
+      "state": "live",
+      "publishedAt": 1796313600000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "HERON-01-O",
+          "label": "Original",
+          "width": 300,
+          "height": 600,
+          "price": 34000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "HERON-01-P",
+          "label": "Print",
+          "width": 200,
+          "height": 400,
+          "price": 5200,
+          "stock": 88,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "seven-hills-then-rain",
+      "artistId": "eirlys-nakamba",
+      "artistName": "Eirlys Nakamba",
+      "title": "Seven hills, then rain",
+      "kind": "papercut",
+      "medium": "Torn washed cotton paper",
+      "year": 2025,
+      "words": "From the gate at the top of the last farm you can count seven ridges on a clear day. The rain was coming in from the right and I had about four minutes. I scratched it on at the end with a dinner fork.",
+      "image": "art/seven-hills-then-rain.svg",
+      "alt": "Seven layers of torn blue paper hills, pale at the back and navy in front, with white torn edges and fine rain slanting in from the right.",
+      "width": 800,
+      "height": 400,
+      "feelings": [
+        "calm",
+        "moody"
+      ],
+      "colors": [
+        "blue",
+        "gray"
+      ],
+      "subjects": [
+        "hills",
+        "mountains",
+        "rain",
+        "landscape",
+        "weather"
+      ],
+      "state": "live",
+      "publishedAt": 1772089200000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "HILLS-01-O",
+          "label": "Original",
+          "width": 800,
+          "height": 400,
+          "price": 69000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "HILLS-01-P",
+          "label": "Print",
+          "width": 500,
+          "height": 250,
+          "price": 8400,
+          "stock": 38,
+          "edition": 60
+        }
+      ]
+    },
+    {
+      "id": "first-light-over-the-quarry",
+      "artistId": "eirlys-nakamba",
+      "artistName": "Eirlys Nakamba",
+      "title": "First light over the quarry",
+      "kind": "papercut",
+      "medium": "Torn washed cotton paper",
+      "year": 2026,
+      "words": "The old slate quarry has steps cut into it big enough for a giant. For a few minutes in October the sun comes up exactly behind the far rim and the pool at the bottom catches it. I was late with the post that day.",
+      "image": "art/first-light-over-the-quarry.svg",
+      "alt": "An orange sun rises in a peach sky behind torn-paper quarry ledges that step down in pink, rose, and plum to a small golden pool.",
+      "width": 300,
+      "height": 400,
+      "feelings": [
+        "hopeful",
+        "dreamy"
+      ],
+      "colors": [
+        "orange",
+        "red",
+        "pink"
+      ],
+      "subjects": [
+        "sunrise",
+        "sun",
+        "quarry",
+        "landscape",
+        "morning"
+      ],
+      "state": "live",
+      "publishedAt": 1792303200000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "QUARRY-01-O",
+          "label": "Original",
+          "width": 300,
+          "height": 400,
+          "price": 36000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "QUARRY-01-L",
+          "label": "Large print",
+          "width": 300,
+          "height": 400,
+          "price": 7000,
+          "stock": 44,
+          "edition": 60
+        },
+        {
+          "sku": "QUARRY-01-S",
+          "label": "Small print",
+          "width": 150,
+          "height": 200,
+          "price": 3000,
+          "stock": 119,
+          "edition": 150
+        }
+      ]
+    },
+    {
+      "id": "green-lane-in-march",
+      "artistId": "eirlys-nakamba",
+      "artistName": "Eirlys Nakamba",
+      "title": "Green lane in March",
+      "kind": "papercut",
+      "medium": "Torn washed cotton paper",
+      "year": 2026,
+      "words": "The lane to the thirty-second farm, the week the hedges wake up. There is always a strip of grass down the middle that brushes the underside of the van. The yellow bits are celandines, and the van is out of sight, being sensible.",
+      "image": "art/green-lane-in-march.svg",
+      "alt": "A cream lane with a grassy middle winds between round green hedges toward bright spring fields and a pale striped sky.",
+      "width": 210,
+      "height": 297,
+      "feelings": [
+        "fresh",
+        "hopeful"
+      ],
+      "colors": [
+        "green",
+        "white"
+      ],
+      "subjects": [
+        "lane",
+        "fields",
+        "spring",
+        "hedges",
+        "trees",
+        "landscape"
+      ],
+      "state": "live",
+      "publishedAt": 1774684800000,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "LANE-01-O",
+          "label": "Original",
+          "width": 210,
+          "height": 297,
+          "price": 23000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "LANE-01-P",
+          "label": "Print",
+          "width": 210,
+          "height": 297,
+          "price": 4000,
+          "stock": 66,
+          "edition": 100
+        }
+      ]
+    },
+    {
+      "id": "moor-with-the-lights-out",
+      "artistId": "eirlys-nakamba",
+      "artistName": "Eirlys Nakamba",
+      "title": "Moor with the lights out",
+      "kind": "papercut",
+      "medium": "Torn washed cotton paper",
+      "year": 2026,
+      "words": "There was a power cut from here to the coast. One house had a lamp going, and from the top road it was the only thing that told you where the ground stopped. I dyed the browns with real tea, three bags to the cup.",
+      "image": "art/moor-with-the-lights-out.svg",
+      "alt": "A night moor in torn black and brown paper under a pale moon, with one small dark house whose window is lit yellow.",
+      "width": 600,
+      "height": 600,
+      "feelings": [
+        "moody",
+        "cozy"
+      ],
+      "colors": [
+        "black",
+        "brown",
+        "gray"
+      ],
+      "subjects": [
+        "moor",
+        "night",
+        "moon",
+        "house",
+        "landscape"
+      ],
+      "state": "draft",
+      "publishedAt": null,
+      "version": 1,
+      "choices": [
+        {
+          "sku": "MOOR-01-O",
+          "label": "Original",
+          "width": 600,
+          "height": 600,
+          "price": 52000,
+          "stock": 1,
+          "edition": null
+        },
+        {
+          "sku": "MOOR-01-P",
+          "label": "Print",
+          "width": 300,
+          "height": 300,
+          "price": 6200,
+          "stock": 60,
+          "edition": 60
+        }
+      ]
+    }
+  ]
+}
