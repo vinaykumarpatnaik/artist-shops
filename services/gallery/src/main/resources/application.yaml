@@ -1,0 +1,68 @@
+server:
+  port: ${PORT:8081}
+  shutdown: graceful
+  error:
+    include-message: never
+spring:
+  application:
+    name: gallery
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      data-source-properties:
+        # Database errors would otherwise repeat the row, email address and all, in the log.
+        logServerErrorDetail: false
+  jackson:
+    deserialization:
+      # A price of 10.5 cents is a mistake to report, not one to round.
+      accept-float-as-int: false
+    mapper:
+      allow-coercion-of-scalars: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+logging:
+  structured:
+    format:
+      console: ecs
+shops:
+  service-key: ${SERVICE_KEY}
+  auth:
+    jwks-uri: ${AUTH_JWKS_URI}
+    issuer: ${AUTH_ISSUER}
+    audience: ${AUTH_AUDIENCE}
+  # The first person who may open the office. Everyone else is added there.
+  first-owner:
+    email: ${OWNER_EMAIL:}
+    name: ${OWNER_NAME:Gallery owner}
+  holds:
+    check-every: PT30S
+  gallery:
+    name: Pretend Gallery
+    demo: false
+    currency: USD
+    locale: en-US
+    time-zone: America/Los_Angeles
+    countries: [US, CA]
+    delivery:
+      - { id: post, name: Tracked post, note: 3 to 6 days, price: 900, free-from: 15000, address: true }
+      - { id: express, name: Express, note: 1 to 2 days, price: 2400, address: true }
+      - { id: collect, name: Collect from the artist, note: By arrangement, price: 0, address: false }
+    tax-name: Sales tax
+    tax-rate: 800
+    max-lines: 20
+    max-each: 5

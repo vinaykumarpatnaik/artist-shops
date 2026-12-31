@@ -1,0 +1,459 @@
+{
+  "about": [
+    "Worked examples for pricing a basket. The orders service and the browser demo both have to reproduce every one of them.",
+    "All money is in cents. taxRate is in basis points of the goods: 800 is 8%. Halves of a cent round up.",
+    "Input of a case: taxRate; delivery (id, price, freeFrom), or null while the buyer has not picked a way; lines, in basket order, with the artist, title, price and stock the gallery knows for each sku. A line with gone: true is unknown to the gallery or no longer on sale. maxLines and maxEach are at the top of this file unless a case has its own.",
+    "Expected in quote: count (pieces), goods, delivery, tax, total, the parcels and the problems, all in this order. Order sums are the sums of the parcels.",
+    "There is one parcel per artist, in the order in which the artists first appear in the basket. skus lists its lines in basket order.",
+    "Delivery is charged per parcel, and is free for a parcel whose goods reach freeFrom. toFree is what is still missing for that, or null when the way is free anyway, has no freeFrom, is not picked yet, or the parcel already travels free.",
+    "A gone line is left out of the parcels and sums. A line that is sold_out or fewer stays in them with the quantity that was asked for, so the buyer sees what to change. An order can only be placed when there are no problems.",
+    "most is the largest quantity that can be ordered; 0 means the line has to go. A sku has at most one problem, checked in this order: gone, sold_out, past maxLines (lines that are gone don't count), more than are left or more than maxEach."
+  ],
+  "maxLines": 20,
+  "maxEach": 5,
+  "cases": [
+    {
+      "name": "An empty basket costs nothing",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [],
+      "quote": {
+        "count": 0, "goods": 0, "delivery": 0, "tax": 0, "total": 0,
+        "parcels": [],
+        "problems": []
+      }
+    },
+    {
+      "name": "One original by post",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 12000, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 12000, "delivery": 900, "tax": 960, "total": 13860,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry"], "goods": 12000, "delivery": 900, "tax": 960, "total": 13860, "toFree": 3000}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Before a delivery way is picked, delivery is left out",
+      "taxRate": 800,
+      "delivery": null,
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 12000, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 12000, "delivery": 0, "tax": 960, "total": 12960,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry"], "goods": 12000, "delivery": 0, "tax": 960, "total": 12960, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Collecting is free and never says how much is missing",
+      "taxRate": 800,
+      "delivery": {"id": "collect", "price": 0, "freeFrom": null},
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 12000, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 12000, "delivery": 0, "tax": 960, "total": 12960,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry"], "goods": 12000, "delivery": 0, "tax": 960, "total": 12960, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Express has no free limit",
+      "taxRate": 800,
+      "delivery": {"id": "express", "price": 2400, "freeFrom": null},
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 48000, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 48000, "delivery": 2400, "tax": 3840, "total": 54240,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry"], "goods": 48000, "delivery": 2400, "tax": 3840, "total": 54240, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "One cent below free delivery",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "salt-field", "qty": 1, "artist": "mira", "title": "Salt field", "price": 14999, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 14999, "delivery": 900, "tax": 1200, "total": 17099,
+        "parcels": [
+          {"artist": "mira", "skus": ["salt-field"], "goods": 14999, "delivery": 900, "tax": 1200, "total": 17099, "toFree": 1}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Exactly at free delivery",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "salt-field", "qty": 1, "artist": "mira", "title": "Salt field", "price": 15000, "stock": 1}
+      ],
+      "quote": {
+        "count": 1, "goods": 15000, "delivery": 0, "tax": 1200, "total": 16200,
+        "parcels": [
+          {"artist": "mira", "skus": ["salt-field"], "goods": 15000, "delivery": 0, "tax": 1200, "total": 16200, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Several of one print",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 3, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10}
+      ],
+      "quote": {
+        "count": 3, "goods": 13500, "delivery": 900, "tax": 1080, "total": 15480,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 13500, "delivery": 900, "tax": 1080, "total": 15480, "toFree": 1500}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Two works by one artist make one parcel",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10},
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 12000, "stock": 1}
+      ],
+      "quote": {
+        "count": 2, "goods": 16500, "delivery": 0, "tax": 1320, "total": 17820,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print", "night-ferry"], "goods": 16500, "delivery": 0, "tax": 1320, "total": 17820, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Two artists make two parcels and pay delivery twice",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10},
+        {"sku": "paper-owl", "qty": 1, "artist": "tomas", "title": "Paper owl", "price": 6000, "stock": 1}
+      ],
+      "quote": {
+        "count": 2, "goods": 10500, "delivery": 1800, "tax": 840, "total": 13140,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 4500, "delivery": 900, "tax": 360, "total": 5760, "toFree": 10500},
+          {"artist": "tomas", "skus": ["paper-owl"], "goods": 6000, "delivery": 900, "tax": 480, "total": 7380, "toFree": 9000}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Free delivery is counted per parcel, not per order",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 2, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10},
+        {"sku": "paper-owl", "qty": 1, "artist": "tomas", "title": "Paper owl", "price": 9000, "stock": 1}
+      ],
+      "quote": {
+        "count": 3, "goods": 18000, "delivery": 1800, "tax": 1440, "total": 21240,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 9000, "delivery": 900, "tax": 720, "total": 10620, "toFree": 6000},
+          {"artist": "tomas", "skus": ["paper-owl"], "goods": 9000, "delivery": 900, "tax": 720, "total": 10620, "toFree": 6000}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "One parcel travels free, the other does not",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 22000, "stock": 1},
+        {"sku": "paper-owl", "qty": 1, "artist": "tomas", "title": "Paper owl", "price": 6000, "stock": 1}
+      ],
+      "quote": {
+        "count": 2, "goods": 28000, "delivery": 900, "tax": 2240, "total": 31140,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry"], "goods": 22000, "delivery": 0, "tax": 1760, "total": 23760, "toFree": null},
+          {"artist": "tomas", "skus": ["paper-owl"], "goods": 6000, "delivery": 900, "tax": 480, "total": 7380, "toFree": 9000}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Parcels keep the order in which artists first appear",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "paper-owl", "qty": 1, "artist": "tomas", "title": "Paper owl", "price": 6000, "stock": 1},
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10},
+        {"sku": "paper-fox", "qty": 1, "artist": "tomas", "title": "Paper fox", "price": 5000, "stock": 1}
+      ],
+      "quote": {
+        "count": 3, "goods": 15500, "delivery": 1800, "tax": 1240, "total": 18540,
+        "parcels": [
+          {"artist": "tomas", "skus": ["paper-owl", "paper-fox"], "goods": 11000, "delivery": 900, "tax": 880, "total": 12780, "toFree": 4000},
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 4500, "delivery": 900, "tax": 360, "total": 5760, "toFree": 10500}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Half a cent of tax rounds up",
+      "taxRate": 825,
+      "delivery": {"id": "collect", "price": 0, "freeFrom": null},
+      "lines": [
+        {"sku": "postcard", "qty": 1, "artist": "mira", "title": "Postcard", "price": 200, "stock": 10}
+      ],
+      "quote": {
+        "count": 1, "goods": 200, "delivery": 0, "tax": 17, "total": 217,
+        "parcels": [
+          {"artist": "mira", "skus": ["postcard"], "goods": 200, "delivery": 0, "tax": 17, "total": 217, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Less than half a cent of tax rounds down",
+      "taxRate": 825,
+      "delivery": {"id": "collect", "price": 0, "freeFrom": null},
+      "lines": [
+        {"sku": "postcard", "qty": 1, "artist": "mira", "title": "Postcard", "price": 199, "stock": 10}
+      ],
+      "quote": {
+        "count": 1, "goods": 199, "delivery": 0, "tax": 16, "total": 215,
+        "parcels": [
+          {"artist": "mira", "skus": ["postcard"], "goods": 199, "delivery": 0, "tax": 16, "total": 215, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Tax is rounded once per parcel, not once per line",
+      "taxRate": 500,
+      "delivery": {"id": "collect", "price": 0, "freeFrom": null},
+      "lines": [
+        {"sku": "card-a", "qty": 1, "artist": "mira", "title": "Card a", "price": 110, "stock": 10},
+        {"sku": "card-b", "qty": 1, "artist": "mira", "title": "Card b", "price": 110, "stock": 10},
+        {"sku": "card-c", "qty": 1, "artist": "mira", "title": "Card c", "price": 110, "stock": 10}
+      ],
+      "quote": {
+        "count": 3, "goods": 330, "delivery": 0, "tax": 17, "total": 347,
+        "parcels": [
+          {"artist": "mira", "skus": ["card-a", "card-b", "card-c"], "goods": 330, "delivery": 0, "tax": 17, "total": 347, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Tax rounded per parcel can differ from tax on the whole order",
+      "taxRate": 500,
+      "delivery": {"id": "collect", "price": 0, "freeFrom": null},
+      "lines": [
+        {"sku": "card-a", "qty": 1, "artist": "mira", "title": "Card a", "price": 110, "stock": 10},
+        {"sku": "card-d", "qty": 1, "artist": "tomas", "title": "Card d", "price": 110, "stock": 10},
+        {"sku": "card-e", "qty": 1, "artist": "ines", "title": "Card e", "price": 110, "stock": 10}
+      ],
+      "quote": {
+        "count": 3, "goods": 330, "delivery": 0, "tax": 18, "total": 348,
+        "parcels": [
+          {"artist": "mira", "skus": ["card-a"], "goods": 110, "delivery": 0, "tax": 6, "total": 116, "toFree": null},
+          {"artist": "tomas", "skus": ["card-d"], "goods": 110, "delivery": 0, "tax": 6, "total": 116, "toFree": null},
+          {"artist": "ines", "skus": ["card-e"], "goods": 110, "delivery": 0, "tax": 6, "total": 116, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "No tax",
+      "taxRate": 0,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4550, "stock": 10}
+      ],
+      "quote": {
+        "count": 1, "goods": 4550, "delivery": 900, "tax": 0, "total": 5450,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 4550, "delivery": 900, "tax": 0, "total": 5450, "toFree": 10450}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "Tax is on the goods only, never on delivery",
+      "taxRate": 1000,
+      "delivery": {"id": "express", "price": 2400, "freeFrom": null},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 1000, "stock": 10}
+      ],
+      "quote": {
+        "count": 1, "goods": 1000, "delivery": 2400, "tax": 100, "total": 3500,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 1000, "delivery": 2400, "tax": 100, "total": 3500, "toFree": null}
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "A sold work stays in the basket as asked, with a problem",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "night-ferry", "qty": 1, "artist": "mira", "title": "Night ferry", "price": 12000, "stock": 0},
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10}
+      ],
+      "quote": {
+        "count": 2, "goods": 16500, "delivery": 0, "tax": 1320, "total": 17820,
+        "parcels": [
+          {"artist": "mira", "skus": ["night-ferry", "low-tide-print"], "goods": 16500, "delivery": 0, "tax": 1320, "total": 17820, "toFree": null}
+        ],
+        "problems": [
+          {"sku": "night-ferry", "code": "sold_out", "most": 0, "message": "Night ferry has sold out. Remove it to go on."}
+        ]
+      }
+    },
+    {
+      "name": "More than are left",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 4, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 3}
+      ],
+      "quote": {
+        "count": 4, "goods": 18000, "delivery": 0, "tax": 1440, "total": 19440,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 18000, "delivery": 0, "tax": 1440, "total": 19440, "toFree": null}
+        ],
+        "problems": [
+          {"sku": "low-tide-print", "code": "fewer", "most": 3, "message": "Only 3 of Low tide print are left."}
+        ]
+      }
+    },
+    {
+      "name": "Only one left",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 2, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 1}
+      ],
+      "quote": {
+        "count": 2, "goods": 9000, "delivery": 900, "tax": 720, "total": 10620,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 9000, "delivery": 900, "tax": 720, "total": 10620, "toFree": 6000}
+        ],
+        "problems": [
+          {"sku": "low-tide-print", "code": "fewer", "most": 1, "message": "Only 1 of Low tide print is left."}
+        ]
+      }
+    },
+    {
+      "name": "More than one order may hold of one thing",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "low-tide-print", "qty": 6, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 40}
+      ],
+      "quote": {
+        "count": 6, "goods": 27000, "delivery": 0, "tax": 2160, "total": 29160,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 27000, "delivery": 0, "tax": 2160, "total": 29160, "toFree": null}
+        ],
+        "problems": [
+          {"sku": "low-tide-print", "code": "fewer", "most": 5, "message": "You can order up to 5 of Low tide print."}
+        ]
+      }
+    },
+    {
+      "name": "Something no longer for sale is left out of the sums",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "old-moon", "qty": 1, "gone": true},
+        {"sku": "low-tide-print", "qty": 1, "artist": "mira", "title": "Low tide print", "price": 4500, "stock": 10}
+      ],
+      "quote": {
+        "count": 1, "goods": 4500, "delivery": 900, "tax": 360, "total": 5760,
+        "parcels": [
+          {"artist": "mira", "skus": ["low-tide-print"], "goods": 4500, "delivery": 900, "tax": 360, "total": 5760, "toFree": 10500}
+        ],
+        "problems": [
+          {"sku": "old-moon", "code": "gone", "most": 0, "message": "This is no longer for sale. Remove it to go on."}
+        ]
+      }
+    },
+    {
+      "name": "Everything is gone",
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "old-moon", "qty": 1, "gone": true},
+        {"sku": "old-sun", "qty": 2, "gone": true}
+      ],
+      "quote": {
+        "count": 0, "goods": 0, "delivery": 0, "tax": 0, "total": 0,
+        "parcels": [],
+        "problems": [
+          {"sku": "old-moon", "code": "gone", "most": 0, "message": "This is no longer for sale. Remove it to go on."},
+          {"sku": "old-sun", "code": "gone", "most": 0, "message": "This is no longer for sale. Remove it to go on."}
+        ]
+      }
+    },
+    {
+      "name": "One different thing too many",
+      "maxLines": 2,
+      "taxRate": 800,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "card-a", "qty": 1, "artist": "mira", "title": "Card a", "price": 500, "stock": 10},
+        {"sku": "old-moon", "qty": 1, "gone": true},
+        {"sku": "card-b", "qty": 1, "artist": "mira", "title": "Card b", "price": 500, "stock": 10},
+        {"sku": "card-d", "qty": 1, "artist": "tomas", "title": "Card d", "price": 500, "stock": 10}
+      ],
+      "quote": {
+        "count": 3, "goods": 1500, "delivery": 1800, "tax": 120, "total": 3420,
+        "parcels": [
+          {"artist": "mira", "skus": ["card-a", "card-b"], "goods": 1000, "delivery": 900, "tax": 80, "total": 1980, "toFree": 14000},
+          {"artist": "tomas", "skus": ["card-d"], "goods": 500, "delivery": 900, "tax": 40, "total": 1440, "toFree": 14500}
+        ],
+        "problems": [
+          {"sku": "old-moon", "code": "gone", "most": 0, "message": "This is no longer for sale. Remove it to go on."},
+          {"sku": "card-d", "code": "fewer", "most": 0, "message": "An order can hold up to 2 different things. Remove Card d to go on."}
+        ]
+      }
+    },
+    {
+      "name": "A large order stays exact",
+      "taxRate": 975,
+      "delivery": {"id": "post", "price": 900, "freeFrom": 15000},
+      "lines": [
+        {"sku": "great-wall", "qty": 5, "artist": "mira", "title": "Great wall", "price": 9999999, "stock": 5},
+        {"sku": "great-gate", "qty": 5, "artist": "tomas", "title": "Great gate", "price": 8888883, "stock": 5},
+        {"sku": "paper-owl", "qty": 1, "artist": "ines", "title": "Paper owl", "price": 1, "stock": 1}
+      ],
+      "quote": {
+        "count": 11, "goods": 94444411, "delivery": 900, "tax": 9208330, "total": 103653641,
+        "parcels": [
+          {"artist": "mira", "skus": ["great-wall"], "goods": 49999995, "delivery": 0, "tax": 4875000, "total": 54874995, "toFree": null},
+          {"artist": "tomas", "skus": ["great-gate"], "goods": 44444415, "delivery": 0, "tax": 4333330, "total": 48777745, "toFree": null},
+          {"artist": "ines", "skus": ["paper-owl"], "goods": 1, "delivery": 900, "tax": 0, "total": 901, "toFree": 14999}
+        ],
+        "problems": []
+      }
+    }
+  ]
+}

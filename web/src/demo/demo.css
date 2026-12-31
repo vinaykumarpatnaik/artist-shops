@@ -1,0 +1,11 @@
+/* One slim line above the side that is open, and a way back to the start below it. Quieter than anything on the page itself. */
+.demo-line { border-bottom: 1px solid var(--hairline); padding-top: env(safe-area-inset-top); font: var(--small); color: var(--ink-soft); }
+.demo-line .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); }
+.demo-line .wrap, .demo-end { padding-left: max(var(--s4), env(safe-area-inset-left)); padding-right: max(var(--s4), env(safe-area-inset-right)); }
+.demo-line nav { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.demo-line a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; white-space: nowrap; }
+.demo-line a:hover { color: var(--blue-text); }
+.demo-line a[aria-current] { color: var(--ink); font-weight: 600; }
+.demo-end { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
+.demo-end .button { margin-left: calc(-1 * var(--s2)); font: var(--small); font-weight: 600; color: var(--ink-soft); }
+@media (max-width: 599px) { .demo-line p { padding-top: var(--s2); } }

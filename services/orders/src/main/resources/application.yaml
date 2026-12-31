@@ -1,0 +1,50 @@
+server:
+  port: ${PORT:8082}
+  shutdown: graceful
+  error:
+    include-message: never
+spring:
+  application:
+    name: orders
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      data-source-properties:
+        # Otherwise PostgreSQL quotes the failing row, with the buyer's name and address, in its error messages.
+        logServerErrorDetail: false
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+    mapper:
+      allow-coercion-of-scalars: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+logging:
+  structured:
+    format:
+      console: ecs
+shops:
+  service-key: ${SERVICE_KEY}
+  auth:
+    jwks-uri: ${AUTH_JWKS_URI}
+    issuer: ${AUTH_ISSUER}
+    audience: ${AUTH_AUDIENCE}
+  orders:
+    gallery-url: ${GALLERY_URL}
+    secret: ${ORDER_SECRET}   # opens single orders; at least 32 random characters
+    platform-fee: 800         # basis points of the goods: 800 is 8%

@@ -1,0 +1,98 @@
+# The whole practice shop on this machine: docker compose up
+#   http://127.0.0.1:8787  the shop
+#   http://127.0.0.1:8788  the studio, for artists
+#   http://127.0.0.1:8789  the office, for the owner
+# Every key below is written here for all to see and says so. It only protects a demo that listens on 127.0.0.1.
+name: artist-shops
+
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: unless-stopped
+
+x-service: &service
+  <<: *locked
+  tmpfs: [/tmp]
+  networks: [inside]
+  depends_on: { database: { condition: service_healthy } }
+
+x-demo: &demo
+  SPRING_PROFILES_ACTIVE: demo
+  # Inside the containers only. Neither service has a port on this computer.
+  BIND: 0.0.0.0
+  SERVICE_KEY: demo-service-key-not-a-secret
+  # The gallery makes a new signing key at every start. Both services read its public half.
+  AUTH_JWKS_URI: http://gallery:8081/internal/jwks
+  AUTH_ISSUER: http://gallery:8081
+  AUTH_AUDIENCE: artist-shops
+
+services:
+  database:
+    <<: *locked
+    image: postgres:16-alpine
+    user: postgres
+    environment: { POSTGRES_PASSWORD: demo-only-database-password }
+    tmpfs: [/tmp, "/var/run/postgresql:uid=70,gid=70,mode=0775"]
+    configs: [{ source: databases, target: /docker-entrypoint-initdb.d/databases.sql }]
+    volumes: [data:/var/lib/postgresql/data]
+    networks: [inside]
+    healthcheck:
+      # Over the network, because during the first start it answers on its socket before the two databases exist.
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, gallery, -d, gallery]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  gallery:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: gallery } }
+    environment:
+      <<: *demo
+      PORT: 8081
+      DB_URL: jdbc:postgresql://database:5432/gallery
+      DB_USER: gallery
+      DB_PASSWORD: demo-only-gallery-password
+      ORDERS_URL: http://orders:8082
+
+  orders:
+    <<: *service
+    build: { context: ., dockerfile: services/Dockerfile, args: { SERVICE: orders } }
+    depends_on: { database: { condition: service_healthy }, gallery: { condition: service_healthy } }
+    environment:
+      <<: *demo
+      PORT: 8082
+      DB_URL: jdbc:postgresql://database:5432/orders
+      DB_USER: orders
+      DB_PASSWORD: demo-only-orders-password
+      GALLERY_URL: http://gallery:8081
+      ORDER_SECRET: demo-only-order-secret-anyone-can-read-this
+
+  web:
+    <<: *locked
+    build: { context: ., dockerfile: web/Dockerfile }
+    depends_on: { gallery: { condition: service_healthy }, orders: { condition: service_healthy } }
+    networks: [inside, outside]
+    # Only this machine can reach these. The database and the services have no port of their own.
+    ports: ["127.0.0.1:8787:8787", "127.0.0.1:8788:8788", "127.0.0.1:8789:8789"]
+    environment:
+      SIDE: all
+      DEMO: "true"
+      SERVICE_KEY: demo-service-key-not-a-secret
+      GALLERY_URL: http://gallery:8081
+      ORDERS_URL: http://orders:8082
+      SHOP_URL: http://127.0.0.1:8787
+      STUDIO_URL: http://127.0.0.1:8788
+      OFFICE_URL: http://127.0.0.1:8789
+
+networks:
+  inside: { internal: true }
+  outside: {}
+
+volumes:
+  data: {}
+
+configs:
+  # Runs once, when the volume is new.
+  databases: { file: ./services/databases.sql }
