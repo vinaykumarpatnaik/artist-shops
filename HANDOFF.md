@@ -1,6 +1,6 @@
 # Handoff, December 31, 2026
 
-**Work in progress, paused at a safe point.** Everything here is saved, but the shop is not finished and not ready to share. Remove this file before the project goes public.
+**Work in progress, resumed December 31 in the afternoon.** Everything here is saved, but the shop is not finished and not ready to share. Remove this file before the project goes public.
 
 ## What it is
 A small shop platform for independent artists. Buyers type a feeling and see art, one basket can hold work from several artists, and each artist gets their own parcel to send. Payments are practice only.
