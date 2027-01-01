@@ -31,7 +31,7 @@ export const artists = [
   },
   {
     id: everyStyleId, name: everyStyle, place: 'Tucson, Arizona',
-    line: 'A creator of many colors and styles, cut from painted paper.',
+    line: 'A creator of many colors and styles, working in cut and painted paper.',
     story: 'I am the stand-in teacher at a small school, so on Monday I am woodwork, on Wednesday I am choir and by Friday I am soup. I never got good at one thing. I got quick at beginning. Each month I borrow another way of making and see what it does to paper: a tailor\'s shears, a sign painter\'s colors, a puppet maker\'s joints. I paint the sheets first, in every color I own, and cut without drawing anything. The shapes come out a bit wrong and that is when they start to have a personality. Nothing is glued until whichever class I have that day has voted. The heron won by a mile.',
   },
   {

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { Go, useSide } from '../shared/side.tsx';
 import { Top } from '../ui/index.tsx';
@@ -65,7 +65,8 @@ function useScroll() {
     for (const e of ['wheel', 'touchstart', 'keydown'] as const) addEventListener(e, stop, { once: true, passive: true });
     return () => { stop(); for (const e of ['wheel', 'touchstart', 'keydown'] as const) removeEventListener(e, stop); };
   }, [key, pathname, how]);
-  useEffect(() => {
+  // Swapped in the same step as the page itself. Any later, and the jump to the top of the next page could be noted as this one's place.
+  useLayoutEffect(() => {
     const note = () => { if (!waiting.current) places.current.set(key, scrollY); };
     addEventListener('scroll', note, { passive: true });
     return () => removeEventListener('scroll', note);
