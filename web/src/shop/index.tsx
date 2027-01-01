@@ -57,7 +57,8 @@ function useScroll() {
     let frame = 0;
     const stop = () => { waiting.current = false; cancelAnimationFrame(frame); };
     const look = () => {
-      if (document.documentElement.scrollHeight - innerHeight >= goal) { window.scrollTo(0, goal); stop(); }
+      // A page's height is rounded and a place on it is not, so the very bottom can read a fraction more than there is.
+      if (document.documentElement.scrollHeight - innerHeight >= Math.floor(goal)) { window.scrollTo(0, goal); stop(); }
       else if (performance.now() < until) frame = requestAnimationFrame(look); else stop();
     };
     look();
